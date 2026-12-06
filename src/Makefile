@@ -46,7 +46,7 @@ define build-pandoc
 endef
 
 .PHONY: all
-all: windows macos linux
+all: windows macos linux typora-v2
 
 .PHONY: all-and-compress
 all-and-compress: all
@@ -69,6 +69,17 @@ linux:
 .PHONY: pandoc
 pandoc:
 	$(call build-pandoc,$(linux))
+
+.PHONY: typora-v2
+typora-v2:
+	@set -eu; \
+		staging=$$(mktemp -d "$(working_dir)/typora-v2.XXXXXXXX"); \
+		trap 'rm -rf -- "$$staging"' EXIT; \
+		cp -R "$(base_dir)/v2/latex" "$$staging/latex"; \
+		cp "$(base_dir)/../LICENSE" "$(base_dir)/../credits.md" "$$staging/latex/"; \
+		cd "$$staging"; \
+		zip -qr theme.zip latex; \
+		mv theme.zip "$(target_dir)/latex-theme-v2-beta.typora-theme"
 
 .PHONY: clean
 clean:

@@ -91,6 +91,26 @@ $$
 
 ## 下载与安装
 
+### Typora 2 Beta
+
+下载 `latex-theme-v2-beta.typora-theme`，在 Typora 的「设置 → 视图 → 从本地文件安装」中选中它，再应用 `LaTeX`。Windows、macOS 和 Linux 共用这一份主题包。想跟随系统明暗时，把外观设为「自动」，深色主题可选「与浅色相同」。[Typora 2 主题安装说明](https://docs.typora.io/guide/themes#installing-a-theme)
+
+写论文可以从 [v2 论文模板](src/v2/latex/essay-template.md) 复制一份。中英文题名是居中段落，正文从二级标题开始。按需打开「视图 → 自动编号」，Typora 会在 Markdown 标题里写入 `1.`、`1.1.` 等编号，目录也会显示这些编号。[自动编号说明](https://docs.typora.io/guide/writing-modes#auto-numbering)
+
+Windows 版 Beta 4 导出的 HTML 可以显示目录及其层级，目录链接在本机测试中无法跳转。编辑器内的目录可以正常跳转。
+
+在「设置 → 导出与发布 → PDF」中选 A4，设上边距 18 mm、下边距 16 mm、左右各 20 mm。Windows 版 Beta 4 如果导出的 PDF 仍没有页边距，可在同一页的「插入额外内容 (HTML)」中粘贴下列样式。[Typora 2 导出说明](https://docs.typora.io/guide/export)
+
+```html
+<style>@page { size: A4; margin: 18mm 20mm 16mm 20mm; }</style>
+```
+
+从 Typora 的菜单导出 Word 时，主题会提供正文西文字体和各级标题的字号。三线表的上下两条线由 CSS 绘制，适用于编辑器、HTML 和 PDF。
+
+安装 Latin Modern 和所需中文字体后，排版会更接近原主题。字体下载链接见下节。已取得源码时，可以在 `src` 目录运行 `make typora-v2`，安装包位于 `src/latex-theme/`，构建需要 `make` 和 `zip`。
+
+### Typora 1
+
 **请完整阅读以下过程，以确保一切符合预期。**  
 
 1. [Typora](https://typora.io/) 是一个支持实时预览的 markdown 编辑器。在安装本主题前，请确认您已[下载 Typora](https://typora.io/#download) 并完成了安装。如果您对 markdown 的语法还不了解，您可以从这里[获得帮助](https://github.com/Keldos-Li/typora-latex-theme/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98#%E4%BB%80%E4%B9%88%E6%98%AF-markdown)。

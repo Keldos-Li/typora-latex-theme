@@ -33,4 +33,6 @@ jobs:
         uses: softprops/action-gh-release@v3
         if: startsWith(github.ref, 'refs/tags/')
         with:
-          files: ./src/latex-theme/*.zip
+          files: |
+            ./src/latex-theme/*.zip
+            ./src/latex-theme/latex-theme-v2-beta.typora-theme

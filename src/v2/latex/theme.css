@@ -1,0 +1,54 @@
+/* 编辑器和 HTML、PDF 导出使用不同的文档容器。 */
+:is(.ty-document, .typora-export-content) .md-h4 {
+  font-family: var(--theme-latin-font), var(--theme-kai-font), serif;
+}
+
+:is(.ty-document, .typora-export-content) :is(.md-h5, .md-h6, .md-blockquote) {
+  font-family: var(--theme-latin-font), var(--theme-fangsong-font), serif;
+}
+
+/* 保留 plain 表格的边框占位，用阴影画三线表。 */
+:is(.ty-document, .typora-export-content) .md-table {
+  box-shadow: 0 -1.2pt var(--theme-table-rule), 0 1.2pt var(--theme-table-rule);
+}
+
+:root :is(.ty-document, .typora-export-content) .md-table thead th {
+  border-bottom-color: transparent;
+  box-shadow: inset 0 -0.5pt var(--theme-table-rule);
+}
+
+/* Beta 4 的导出页缺少目录项布局，并保留了 HTML 块编辑时的源码。 */
+.typora-export-content .md-toc-content .md-toc-inner {
+  display: block;
+  padding-inline-start: calc((var(--md-toc-depth, 1) - 1) * 1.5em);
+}
+
+.typora-export-content .md-html-block-preview + .md-html-block-inner {
+  display: none;
+}
+
+:is(.ty-document, .typora-export-content)
+  .md-list-ul .md-list-ul > .md-list-item:not(.md-task-list-item)::after {
+  top: 0.21em;
+  width: auto;
+  height: auto;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  content: "–";
+}
+
+:is(.ty-document, .typora-export-content)
+  .md-list-ul .md-list-ul .md-list-ul > .md-list-item:not(.md-task-list-item)::after {
+  content: "◦";
+}
+
+:is(.ty-document, .typora-export-content)
+  .md-list-ol .md-list-ol > .md-list-item:not(.md-task-list-item)::after {
+  content: "(" counter(list-item, lower-alpha) ")";
+}
+
+:is(.ty-document, .typora-export-content)
+  .md-list-ol .md-list-ol .md-list-ol > .md-list-item:not(.md-task-list-item)::after {
+  content: counter(list-item, lower-roman) ".";
+}
