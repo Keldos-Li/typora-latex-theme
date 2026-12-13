@@ -13,9 +13,11 @@ PACKAGE = ROOT / "dist/typora-latex.typora-extension"
 OUTLINE_ENTRY = "outline/outline.html"
 EXTENSION_FILES = ("typora-extension.json", OUTLINE_ENTRY, "outline/outline.css", "outline/outline.js")
 FONTS = {f"fonts/paper-roman-{style}.woff2" for style in ("regular", "italic", "bold", "bolditalic")}
+FONTS.update(f"fonts/paper-mono-{style}.woff2" for style in ("regular", "italic"))
 THEME_FILES = (
     "theme.toml", "theme.css",
-    "fonts/GUST-FONT-LICENSE.txt", "fonts/MANIFEST-Paper-Roman.txt", *sorted(FONTS),
+    "fonts/GUST-FONT-LICENSE.txt", "fonts/MANIFEST-Paper-Roman.txt",
+    "fonts/MANIFEST-Paper-Mono.txt", *sorted(FONTS),
 )
 
 

@@ -8,7 +8,7 @@ python3 scripts/package-extension.py
 
 生成的扩展在 `dist/typora-latex.typora-extension`。新增文件时，记得把需要随扩展分发的文件加到[打包脚本](../scripts/package-extension.py)里。
 
-仓库已包含四款西文字体。只有调整字形时才需要按[字体清单](themes/latex/fonts/MANIFEST-Paper-Roman.txt)下载 Latin Modern，用 [prepare-paper-roman.py](../scripts/prepare-paper-roman.py) 重新生成字体文件。
+打包时直接使用仓库里的 WOFF2 文件。需要重新生成时，按 [Paper Roman](themes/latex/fonts/MANIFEST-Paper-Roman.txt) 和 [Paper Mono](themes/latex/fonts/MANIFEST-Paper-Mono.txt) 的字体清单下载同一份 Latin Modern 压缩包，运行 [prepare-paper-fonts.py](../scripts/prepare-paper-fonts.py)。
 
 ## 修改主题
 

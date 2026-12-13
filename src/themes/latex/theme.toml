@@ -31,6 +31,19 @@ src = "fonts/paper-roman-bolditalic.woff2"
 weight = 700
 style = "italic"
 
+# 代码使用 Latin Modern Mono 10 的原始字宽和基线。
+[[fonts]]
+family = "Latin Modern Mono"
+src = "fonts/paper-mono-regular.woff2"
+weight = 400
+style = "normal"
+
+[[fonts]]
+family = "Latin Modern Mono"
+src = "fonts/paper-mono-italic.woff2"
+weight = 400
+style = "italic"
+
 [vars]
 # 字体从左到右按字形回退。西文放在中文前面，避免中文字体同时接管英文和数字。
 # 例如，正文改用 Times New Roman 和宋体，可写成 '"Times New Roman", "SimSun", serif'。
@@ -85,6 +98,7 @@ footnote-hover = "#00000018"
 bg = "#ffffff"
 text = "#333333"
 link = "#2E67D3"
+inline-code-shade = "#00000010"
 
 [vars.dark]
 paper-shadow = "#101010"
@@ -92,6 +106,7 @@ footnote-hover = "#ffffff24"
 bg = "#1e1e1e"
 text = "#dddddd"
 link = "#8bb1f9"
+inline-code-shade = "#ffffff18"
 
 [elements.headings]
 weight = 700
@@ -147,9 +162,15 @@ bg = "transparent"
 italic = false
 indent = "2em"
 
+[elements.inline-code]
+bg = "transparent"
+radius = "2px"
+
 [elements.code-block]
-style = "outline"
-font-size = "1em"
+style = "flat"
+bg = "transparent"
+# 行内代码与代码块共用此字号。正文为五号（10.5pt）时，代码为 10pt。
+font-size = "calc(1em - .5pt)"
 
 [elements.table]
 style = "lines"
@@ -179,6 +200,43 @@ label = "隐藏"
 
 [variants.quote-border.choices.hide.elements.blockquote]
 style = "plain"
+
+[variants.inline-code]
+label = "行内代码风格"
+default = "default"
+
+[variants.inline-code.choices.default]
+label = "默认"
+
+[variants.inline-code.choices.background]
+label = "有背景"
+
+[variants.inline-code.choices.background.vars]
+inline-code-padding = ".25em"
+
+[variants.inline-code.choices.background.elements.inline-code]
+bg = "$inline-code-shade"
+
+[variants.code-border]
+label = "代码块风格"
+default = "default"
+
+[variants.code-border.choices.default]
+label = "默认"
+
+[variants.code-border.choices.lines]
+label = "上下横线"
+
+[variants.code-border.choices.lines.vars]
+code-border-width = "1px 0"
+code-padding = ".4em 0"
+
+[variants.code-border.choices.box]
+label = "方框"
+
+[variants.code-border.choices.box.vars]
+code-border-width = "1px"
+code-padding = ".4em .6em"
 
 [variants.paragraph-align]
 label = "正文对齐"

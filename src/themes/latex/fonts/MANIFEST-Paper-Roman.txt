@@ -19,4 +19,4 @@ are not responsible for this derivative.
 
 To reproduce from the repository root, use the versions pinned in the script.
 HarfBuzz affects the serialization of the GPOS and GSUB tables.
-uv run --python 3.12 scripts/prepare-paper-roman.py /path/to/lm2.004otf.zip
+uv run --python 3.12 scripts/prepare-paper-fonts.py /path/to/lm2.004otf.zip

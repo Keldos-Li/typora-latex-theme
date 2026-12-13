@@ -1,0 +1,17 @@
+LaTeX Paper Mono is a derived work maintained by the Typora LaTeX Theme project.
+Source: Latin Modern Mono 10, version 2.004, by Bogusław Jackowski and Janusz M. Nowacki.
+Original distribution: https://www.gust.org.pl/projects/e-foundry/latin-modern/
+Unmodified OpenType fonts: https://www.gust.org.pl/projects/e-foundry/latin-modern/download/lm2.004otf.zip
+Original ZIP SHA-256: 5b0236051d3728be6616f1b274e3b910473875b5a3ef9382f0ef00384ddb161b
+License: GUST Font License 1.0 (included), under LPPL 1.3c or later.
+LPPL: https://www.latex-project.org/lppl/lppl-1-3c/
+
+lmmono10-regular.otf -> paper-mono-regular.woff2
+lmmono10-italic.otf  -> paper-mono-italic.woff2
+
+The faces are renamed and converted to WOFF2. Outlines, baseline and
+advance widths are unchanged. The original font authors are not
+responsible for this derivative.
+
+To reproduce from the repository root, use the versions pinned in the script.
+uv run --python 3.12 scripts/prepare-paper-fonts.py /path/to/lm2.004otf.zip

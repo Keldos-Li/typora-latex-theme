@@ -316,6 +316,69 @@
   text-autospace: no-autospace;
 }
 
+/* 行内代码与正文之间留出间距，有背景时再加左右内边距。 */
+:is(.ty-document, .typora-export-content) code.md-code {
+  color: inherit;
+  background-color: var(--color-inline-code-bg);
+  border: 0;
+  font-size: var(--ty-code-font-size);
+  line-height: 1;
+  margin-inline: .25em;
+  padding: 0 var(--theme-inline-code-padding, 0);
+}
+
+/* 参照五号 ctexart 的 verbatim，代码齐正文左边，段前后各约 8pt。
+   行号和折行仍由 Typora 排版。图表和公式不使用这组间距。 */
+:is(.ty-document, .typora-export-content) {
+  pre.md-fences:not(.md-diagram, .md-fences-math) {
+    --md-code-content-block-padding: 0px;
+    margin-block: .8em;
+    padding: var(--theme-code-padding, 0);
+    border: solid currentColor;
+    border-width: var(--theme-code-border-width, 0);
+    --latex-code-line-height: 1.3;
+    line-height: var(--latex-code-line-height);
+
+    > .md-code-content { padding-inline: 0; }
+    /* 编辑器单独指定了代码和行号的行高，空行也有最小高度。 */
+    code.md-code-inner {
+      color: inherit;
+      line-height: inherit;
+      min-height: 1lh;
+
+      > .ty-line { min-height: 1lh; }
+    }
+  }
+
+  .md-p:has(+ pre.md-fences:not(.md-diagram, .md-fences-math)) { margin-block-end: 0; }
+  pre.md-fences:not(.md-diagram, .md-fences-math) + .md-p { margin-block-start: 0; }
+}
+
+/* 行号列从正文左边缘起排，按实际位数右对齐。 */
+.ty-document pre.md-code--gutter:not(.md-diagram, .md-fences-math) > .md-code-content {
+  > .md-code-gutter {
+    --md-code-gutter-width: max-content;
+    line-height: inherit;
+    padding-inline: 0 .5em;
+  }
+
+  > code.md-code-inner { padding-inline-start: .5em; }
+}
+
+/* 自动换行时，Typora 将屏幕行高取整后写入行号。代码行也按屏幕像素取整，
+   避免长代码块逐行错位。行号取消重复缩放后，按同一屏幕像素取整行高。 */
+.ty-document pre.md-fences.md-code--gutter.md-code--wrap:not(.md-diagram, .md-fences-math) {
+  code.md-code-inner {
+    line-height: round(nearest, var(--latex-code-line-height) * 1em, calc(1px / var(--paper-scale, 1)));
+  }
+
+  .md-code-gutter-line[style*="height"] {
+    zoom: calc(1 / var(--paper-scale, 1));
+    font-size: calc(1em * var(--paper-scale, 1));
+    line-height: round(nearest, var(--latex-code-line-height) * 1em, 1px);
+  }
+}
+
 /* 相邻正文让出这一侧的段距，由标题或公式控制留白。 */
 :is(.ty-document, .typora-export-content) {
   > .md-p:has(+ :is(.md-h2, .md-h3, .md-h4, .md-h5, .md-h6, .md-math-block, .math-display)) {
