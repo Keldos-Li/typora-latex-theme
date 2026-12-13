@@ -1,12 +1,12 @@
 <div class="cover" style="break-after:page;font-family:方正公文仿宋;width:100%;height:100%;border:none;margin: 0 auto;text-align:center;">
-    <div style="width:60%;margin: 0 auto;height:0;padding-bottom:10%;">
+    <div style="width:50%;margin: 0 auto;height:0;padding-bottom:6%;">
         </br>
         <img src="https://raw.githubusercontent.com/Keldos-Li/pictures/main/typora-latex-theme/ZJU-name.svg" alt="校名" style="width:100%;"/>
     </div>
     </br></br></br></br></br>
-    <div style="width:60%;margin: 0 auto;height:0;padding-bottom:40%;">
+    <div style="width:30%;margin: 0 auto;height:0;padding-bottom:10%;">
         <img src="https://raw.githubusercontent.com/Keldos-Li/pictures/main/typora-latex-theme/ZJU-logo.svg" alt="校徽" style="width:100%;"/>
-	</div>
+    </div>
     </br></br></br></br></br></br></br></br>
     <span style="font-family:华文黑体Bold;text-align:center;font-size:20pt;margin: 10pt auto;line-height:30pt;">《论文名称》</span>
     <p style="text-align:center;font-size:14pt;margin: 0 auto">论文类型 </p>
@@ -14,35 +14,35 @@
     </br>
     <table style="border:none;text-align:center;width:72%;font-family:仿宋;font-size:14px; margin: 0 auto;">
     <tbody style="font-family:方正公文仿宋;font-size:12pt;">
-    	<tr style="font-weight:normal;"> 
-    		<td style="width:20%;text-align:right;">题　　目</td>
-    		<td style="width:2%">：</td> 
-    		<td style="width:40%;font-weight:normal;border-bottom: 1px solid;text-align:center;font-family:华文仿宋"> 论文题目</td>     </tr>
-    	<tr style="font-weight:normal;"> 
-    		<td style="width:20%;text-align:right;">上课时间</td>
-    		<td style="width:2%">：</td> 
-    		<td style="width:40%;font-weight:normal;border-bottom: 1px solid;text-align:center;font-family:华文仿宋"> 上课时间</td>     </tr>
-    	<tr style="font-weight:normal;"> 
-    		<td style="width:20%;text-align:right;">授课教师</td>
-    		<td style="width:2%">：</td> 
-    		<td style="width:40%;font-weight:normal;border-bottom: 1px solid;text-align:center;font-family:华文仿宋">教师姓名 </td>     </tr>
-    	<tr style="font-weight:normal;"> 
-    		<td style="width:20%;text-align:right;">姓　　名</td>
-    		<td style="width:2%">：</td> 
-    		<td style="width:40%;font-weight:normal;border-bottom: 1px solid;text-align:center;font-family:华文仿宋"> 你的名字</td>     </tr>
-    	<tr style="font-weight:normal;"> 
-    		<td style="width:20%;text-align:right;">学　　号</td>
-    		<td style="width:2%">：</td> 
-    		<td style="width:40%;font-weight:normal;border-bottom: 1px solid;text-align:center;font-family:华文仿宋">你的学号 </td>     </tr>
-    	<tr style="font-weight:normal;"> 
-    		<td style="width:20%;text-align:right;">组　　别</td>
-    		<td style="width:%">：</td> 
-    		<td style="width:40%;font-weight:normal;border-bottom: 1px solid;text-align:center;font-family:华文仿宋"> 你的组别</td>     </tr>
-    	<tr style="font-weight:normal;"> 
-    		<td style="width:20%;text-align:right;">日　　期</td>
-    		<td style="width:2%">：</td> 
-    		<td style="width:40%;font-weight:normal;border-bottom: 1px solid;text-align:center;font-family:华文仿宋">完成日期</td>     </tr>
-    </tbody>              
+        <tr style="font-weight:normal;">
+            <td style="width:20%;text-align:right;">题　　目</td>
+            <td style="width:2%">：</td>
+            <td style="width:40%;font-weight:normal;border-bottom: 1px solid;text-align:center;font-family:华文仿宋"> 论文题目</td>     </tr>
+        <tr style="font-weight:normal;">
+            <td style="width:20%;text-align:right;">上课时间</td>
+            <td style="width:2%">：</td>
+            <td style="width:40%;font-weight:normal;border-bottom: 1px solid;text-align:center;font-family:华文仿宋"> 上课时间</td>     </tr>
+        <tr style="font-weight:normal;">
+            <td style="width:20%;text-align:right;">授课教师</td>
+            <td style="width:2%">：</td>
+            <td style="width:40%;font-weight:normal;border-bottom: 1px solid;text-align:center;font-family:华文仿宋">教师姓名 </td>     </tr>
+        <tr style="font-weight:normal;">
+            <td style="width:20%;text-align:right;">姓　　名</td>
+            <td style="width:2%">：</td>
+            <td style="width:40%;font-weight:normal;border-bottom: 1px solid;text-align:center;font-family:华文仿宋"> 你的名字</td>     </tr>
+        <tr style="font-weight:normal;">
+            <td style="width:20%;text-align:right;">学　　号</td>
+            <td style="width:2%">：</td>
+            <td style="width:40%;font-weight:normal;border-bottom: 1px solid;text-align:center;font-family:华文仿宋">你的学号 </td>     </tr>
+        <tr style="font-weight:normal;">
+            <td style="width:20%;text-align:right;">组　　别</td>
+            <td style="width:%">：</td>
+            <td style="width:40%;font-weight:normal;border-bottom: 1px solid;text-align:center;font-family:华文仿宋"> 你的组别</td>     </tr>
+        <tr style="font-weight:normal;">
+            <td style="width:20%;text-align:right;">日　　期</td>
+            <td style="width:2%">：</td>
+            <td style="width:40%;font-weight:normal;border-bottom: 1px solid;text-align:center;font-family:华文仿宋">完成日期</td>     </tr>
+    </tbody>
     </table>
 </div>
 <!-- 注释语句：导出PDF时会在这里分页 -->
@@ -50,30 +50,32 @@
 
 # 计算机工作枢纽——操作系统
 
+<div>
 <center><div style='height:2mm;'></div><div style="font-family:华文楷体;font-size:14pt;">你的名字，12345678909 （学号）</div></center>
 <center><span style="font-family:华文楷体;font-size:9pt;line-height:9mm">浙江大学***** (单位)</span>
 </center>
-<div>
-<div style="width:52px;float:left; font-family:方正公文黑体;">摘　要：</div> 
-<div style="overflow:hidden; font-family:华文楷体;">在信息化时代背景下，计算机操作系统在各行业领域中得到广泛应用。本文试图通过对计算机系统概念、功能和分类、历史的介绍，大致地给出对计算机操作系统的认识，并通过对当前主流桌面操作系统Windows和macOS的简要介绍，使读者能够对现代图形界面操作系统有一个较为全面的了解，从而喜欢上某一个操作系统，供读者参考。</div>
 </div>
+
 <div>
-<div style="width:52px;float:left; font-family:方正公文黑体;">关键词：</div> 
+<div style="width:58px;float:left; font-family:方正公文黑体;">摘　要：</div>
+<div style="overflow:hidden; font-family:华文楷体;">在信息化时代背景下，计算机操作系统在各行业领域中得到广泛应用。本文试图通过对计算机系统概念、功能和分类、历史的介绍，大致地给出对计算机操作系统的认识，并通过对当前主流桌面操作系统Windows和macOS的简要介绍，使读者能够对现代图形界面操作系统有一个较为全面的了解，从而喜欢上某一个操作系统，供读者参考。</div>
+<div style="width:58px;float:left; font-family:方正公文黑体;">关键词：</div>
 <div style="overflow:hidden; font-family:华文楷体;">计算机；操作系统；功能；发展；Windows；macOS；</div>
 </div>
 
 
 # Computer Work Hub — Operating System
 
+<div>
 <center><div style='height:2mm;'></div><div style="font-size:14pt;">Author</div></center>
 <center><span style="font-size:9pt;line-height:9mm"><i>Zhejiang University</i></span>
 </center>
-<div>
-<div style="width:82px;float:left;line-height:16pt"><b>Abstract: </b></div> 
-<div style="overflow:hidden;line-height:16pt">Under the background of the information age, computer operating systems are widely used in various industries. This paper tries to give a general understanding of the computer operating system by introducing the concept, functions and classifications, and history of computer systems. And by briefly introducing the current mainstream desktop operating systems Windows and macOS, readers can have a comprehensive view of modern graphical interface operating systems, and get to know thus begin to like one of them. This article is for readers' reference.</div>
 </div>
+
 <div>
-<div style="width:82px;float:left;line-height:16pt"><b>Key Words: </b></div> 
+<div style="width:92px;float:left;line-height:16pt"><b>Abstract: </b></div>
+<div style="overflow:hidden;line-height:16pt">Under the background of the information age, computer operating systems are widely used in various industries. This paper tries to give a general understanding of the computer operating system by introducing the concept, functions and classifications, and history of computer systems. And by briefly introducing the current mainstream desktop operating systems Windows and macOS, readers can have a comprehensive view of modern graphical interface operating systems, and get to know thus begin to like one of them. This article is for readers' reference.</div>
+<div style="width:92px;float:left;line-height:16pt"><b>Key Words: </b></div>
 <div style="overflow:hidden;line-height:16pt">Computer; Operating System; Function; Development; Windows; macOS;</div>
 </div>
 
@@ -114,7 +116,9 @@ input[/输入a,b/] --> if{a%b=0 ?}
 if --->|yes| f1[GCD = b] --> B(结束)
 if --->|no| f2["a, b = b, a % b "]-->if
 ```
-<center><strong>图 1  算法的流程图表示（假定）</strong></center>
+
+<p align="center"><strong>图 1  算法的流程图表示（假定）</strong></p>
+
 
 有了这个流程图，我们就可以根据它编写python程序代码。
 
@@ -138,7 +142,7 @@ while True:
 for ch in '!.,:*?': text=text.replace(ch, ' ')
 #count session
 cnt = {}
-for word in text.split(): cnt[word] = cnt.get(word, 0) + 1 
+for word in text.split(): cnt[word] = cnt.get(word, 0) + 1
 #sort session
 cont = list(cnt.items())
 d = cont.sort(key=cmp_to_key(cmpkey2),reverse=True)
@@ -200,7 +204,8 @@ for i in range(10):
 　　截止本文完稿，iOS已更新至iOS 14.3；Android已更新至Android 11（Beta 3）。读者可以分别点击[这里](https://www.apple.com.cn/ios/)和[这里](https://android.com/)查看关于这两个操作系统的更多官方信息。
 　　除了这些，移动领域还竞争着各种各样的其他移动操作系统。不过如今移动端主流的操作系统只有iOS和Android系统及基于Android内核修改的其他“换壳”安卓系统。
 
-<center><strong>表 1  全球/中国移动操作系统市场份额占比（%）</strong></center>
+<p align="center"><strong>表 1  全球/中国移动操作系统市场份额占比（%）</strong></p>
+
 
 | OS   | Android | iOS   | Windows | 其他 |
 | ---- | ------- | ----- | ------- | ---- |
@@ -213,7 +218,7 @@ for i in range(10):
 
 　　现阶段，应用较为常见的桌面计算机操作系统为三类，分别为Windows系统、Linux系统、Unix类系统。其中，Windows系统的技术体系较为成熟，图形化模式界面较为人性化，是当前PC端主流系统。Unix系统使用标准化的认证规范，用户可以直接在系统中移植相应应用程序，系统具有功能完备、稳定性强的应用优势，主要被用与网络服务器。但是，Unix系统对硬件配置有着较高的要求。另外，Apple公司的操作系统macOS也是Unix的变体。Linux系统则具有开源免费的应用优势，且系统软件环境较为良好，系统资源占用极低，可以长期保持开机（甚至除非更新内核安装更新也无需重启），在嵌入式、服务器操作系统领域中得到广泛应用，大有取代Unix之势。
 
-　　<table style="border:none;text-align:center;width:auto;margin: 0 auto;">
+<table role="presentation" style="border:none;text-align:center;width:auto;margin: 0 auto;">
 	<tbody>
 		<tr>
 			<td style="padding: 6px"><img src="https://raw.githubusercontent.com/Keldos-Li/P-pic/main/img/osqqfe.png" ></td><td><img src="https://raw.githubusercontent.com/Keldos-Li/P-pic/main/img/oszgfe.png" ></td>
@@ -224,7 +229,8 @@ for i in range(10):
 
 　　根据互联网机构StatcCounter网站提供的数据，截止2020年12月20日，全球与中国各桌面级操作系统市场份额占比分别如**图 8**、**图 9**所示，具体数据见**表 2**。
 
-<center><strong>表 2  全球/中国桌面操作系统市场份额占比（%）</strong></center>
+<p align="center"><strong>表 2  全球/中国桌面操作系统市场份额占比（%）</strong></p>
+
 
 | OS   | Windows | macOS | Unknown | Linux | Chrome OS | 其他 |
 | ---- | ------- | ----- | ------- | ----- | --------- | ---- |
@@ -251,7 +257,7 @@ for i in range(10):
 
 
 
-**参考文献:** 
+**参考文献:**
 
 ［1］  维基百科编者.操作系统[G/OL].维基百科,2020(2020-11-24) [2021-01-09]. https://zh.wikipedia.org/w/index.php?title=操作系统&oldid=62920825.
 ［2］  计算机操作系统及发展探讨.田舜文[J].数码设计  （下）2020,9(6):3.

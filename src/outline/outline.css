@@ -1,0 +1,36 @@
+:root { --outline-font: "PingFang SC", "阿里巴巴普惠体 2.0", "Microsoft YaHei", "Noto Sans CJK SC"; }
+:root[data-os="win"] { --outline-font: "阿里巴巴普惠体 2.0", "微软雅黑", "Microsoft YaHei", "Noto Sans CJK SC"; }
+:root[data-os="linux"] { --outline-font: "Noto Sans CJK SC", "Source Han Sans SC", "Noto Sans SC"; }
+
+body {
+  margin: 0;
+  padding: 6px 2px;
+  color: var(--typora-foreground, CanvasText);
+  font: 13px / normal var(--outline-font), system-ui, sans-serif;
+}
+ul { list-style: none; margin: 0; padding: 0; }
+button {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 26px;
+  gap: .4em;
+  width: 100%;
+  padding-block: 0;
+  padding-inline-end: 8px;
+  padding-inline-start: calc(20px + var(--depth) * 14px);
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+button:hover, button:focus-visible {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+button:focus-visible { outline: 2px solid var(--typora-accent, Highlight); outline-offset: -2px; }
+.title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.number { flex: none; font-variant-numeric: tabular-nums; }
+#empty { margin: .5em; }

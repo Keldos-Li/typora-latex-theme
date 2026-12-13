@@ -1,0 +1,14 @@
+{
+  "id": "typora-latex.theme",
+  "name": "Typora LaTeX Theme",
+  "version": "0.1.0",
+  "description": "将Typora伪装成LaTeX的中文样式主题，本科生轻量级课程论文撰写的好帮手。This is a theme disguising Typora into Chinese LaTeX style.",
+  "author": "Keldos-Li",
+  "permissions": { "document": "read" },
+  "contributes": {
+    "themes": ["themes/latex"],
+    "detailViews": [
+      { "id": "outline", "title": "编号大纲", "icon": "hash", "entry": "outline/outline.html" }
+    ]
+  }
+}

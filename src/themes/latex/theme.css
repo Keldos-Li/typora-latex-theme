@@ -1,0 +1,878 @@
+/* Typora v2 在编辑器的 html 上标记系统，导出页可能省略该属性。
+   正文、引文和界面各自选字。分级标题的字体只在对应标题上指定。 */
+:root {
+  --latex-ui: "PingFang SC", "阿里巴巴普惠体 2.0", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC";
+}
+
+:root:is([data-os="mac"], [data-os="macos"], [data-os="darwin"]) {
+  --latex-body-cjk: "Family Song", "Songti SC", "家族宋", "Noto Serif CJK SC";
+  --latex-table-header: "STHeitiBold", "FZDocHei", "华文黑体", "Noto Sans CJK SC";
+  --latex-quote: "华文仿宋", "STFangsong", "FZDocFangSong", "Noto Serif CJK SC", var(--latex-body-cjk);
+  --latex-ui: "PingFang SC", "Noto Sans CJK SC";
+}
+
+:root:is([data-os="win"], [data-os="windows"]) {
+  --latex-body-cjk: "家族宋", "Family Song", "宋体-简", "华文宋体", "宋体", "SimSun", "Noto Serif CJK SC";
+  --latex-table-header: "华文黑体", "STHeiti", "黑体", "SimHei", "Microsoft YaHei", "Noto Sans CJK SC";
+  --latex-quote: "华文仿宋", "STFangsong", "仿宋", "FangSong", var(--latex-body-cjk);
+  --latex-ui: "阿里巴巴普惠体 2.0", "微软雅黑", "Microsoft YaHei", "Noto Sans CJK SC";
+}
+
+:root[data-os="linux"] {
+  --latex-body-cjk: "Noto Serif CJK SC", "Source Han Serif SC", "Noto Serif SC";
+  --latex-table-header: "Noto Sans CJK SC", "Source Han Sans SC", "Noto Sans SC";
+  --latex-quote: var(--latex-body-cjk);
+  --latex-ui: "Noto Sans CJK SC", "Source Han Sans SC", "Noto Sans SC";
+  --latex-quotes: "LaTeX Noto Quotes", "LaTeX CJK Quotes";
+}
+
+.wb-sidebar, .wb-outline {
+  font-family: var(--latex-ui), system-ui, sans-serif;
+}
+
+/* 源码模式优先 SF Mono。用户指定代码字体后，Typora v2 直接在根元素设置 --font-mono。 */
+:root:not([style*="--font-mono:"]) .ty-source-cm .cm-editor {
+  font-family: "SF Mono", var(--font-mono);
+}
+
+/* 连续纸面及其缩放只用于编辑器预览。 */
+@media screen {
+  .wb-editor-scroll:has(> .wb-editor-page:not(.ty-source-mode)) {
+    overflow-x: auto;
+  }
+
+  .wb-editor-scroll > .wb-editor-page:not(.ty-source-mode) {
+    --paper-scale: var(--theme-paper-scale, 1);
+    width: var(--theme-preview-width, calc(var(--theme-paper-width) * var(--paper-scale)));
+    box-sizing: border-box;
+    min-height: 100%;
+    max-width: none;
+    background: var(--color-bg);
+    box-shadow: var(--theme-preview-shadow, 0 0 24px 12px var(--theme-paper-shadow));
+  }
+
+  /* 光标和选区按屏幕坐标独立绘制，因此只缩放正文。 */
+  .wb-editor-scroll > .wb-editor-page:not(.ty-source-mode) .ty-document {
+    zoom: var(--paper-scale);
+    box-sizing: border-box;
+    padding: var(--theme-preview-padding, 1.8cm min(var(--theme-paper-margin-x), 12%) 1.6cm);
+  }
+
+  /* 行列中心按屏幕坐标计算，表格手柄需换算到缩放后的正文坐标。 */
+  .ty-document .ty-table-column-handle {
+    transform: translate3d(calc((var(--ty-table-handle-x, 0px) + 50%) / var(--paper-scale, 1) - 50%), var(--ty-table-handle-y, 0px), 0);
+  }
+
+  .ty-document .ty-table-row-handle {
+    transform: translate3d(var(--ty-table-handle-x, 0px), calc((var(--ty-table-handle-y, 0px) + 50%) / var(--paper-scale, 1) - 50%), 0);
+  }
+
+  .ty-document .ty-table-drop-indicator {
+    zoom: calc(1 / var(--paper-scale, 1));
+  }
+}
+
+/* 两种 Markdown 脚注沿用 Typora v2 的编号。括号只包住编号，避开提示和源码。 */
+:is(.ty-document, .typora-export-content) sup.md-footnote[role="doc-noteref"]:not(.md-expand) {
+  background: none;
+  color: inherit;
+  font-size: .625em;
+  line-height: 1;
+  vertical-align: .67em;
+  top: auto;
+  padding: 2px .2em;
+  margin: 0;
+  position: relative;
+
+  > a.footnote-ref {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  > .md-plain, > a.footnote-ref > .md-plain {
+    letter-spacing: .075em;
+    &::before { content: "["; }
+    &::after { content: "]"; }
+  }
+}
+
+/* 避免 WebKit 打印时把相对定位的编号排到 PDF 文本流末尾。 */
+@media print {
+  .typora-export-content sup.md-footnote[role="doc-noteref"]:not(.md-expand) {
+    position: static;
+  }
+}
+
+/* 两种脚注共用悬停底色，将 ::before 留给原生悬浮提示。 */
+@media screen {
+  /* 编号底色在点击区内侧，缩短浮层间隔并让鼠标可连续移入提示。 */
+  .ty-document sup.md-footnote[role="doc-noteref"] {
+    --latex-note-gap: 3px;
+    &::before { height: var(--latex-note-gap); }
+    > .md-f-tooltip {
+      bottom: calc(100% + var(--latex-note-gap));
+      padding-block: 4px 6px;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  :is(.ty-document, .typora-export-content) sup.md-footnote[role="doc-noteref"]:not(.md-expand):is(:hover, :focus-visible) {
+    z-index: 1;
+    &::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: -1;
+      inset-inline: 0;
+      top: calc(50% - .49em - 1px);
+      height: calc(1.52em + 1px);
+      border-radius: .3em;
+      background: var(--theme-footnote-hover);
+    }
+  }
+}
+
+/* Typora v2 的 Front Matter 控件自带浅色底，深色下跟随编辑器前景和纸面色。 */
+@media screen and (prefers-color-scheme: dark) {
+  .ty-document .md-meta-block {
+    --meta-surface: color-mix(in srgb, var(--color-text) 10%, var(--color-bg));
+    --meta-active: color-mix(in srgb, var(--color-text) 23%, var(--color-bg));
+    --meta-secondary: color-mix(in srgb, var(--color-text) 78%, var(--color-bg));
+
+    .md-meta-header, .md-meta-tag, .md-meta-error button {
+      color: var(--color-text);
+    }
+
+    .md-meta-mode, .md-meta-tag, .md-meta-error button,
+    .md-meta-collapse:is(:hover, :focus-visible),
+    .md-meta-row:is(:hover, :focus-within), .md-meta-add:hover {
+      background-color: var(--meta-surface);
+    }
+
+    .md-meta-mode button, .md-meta-summary, .md-meta-key-input,
+    .md-meta-tag-remove, .md-meta-remove, .md-meta-add {
+      color: var(--meta-secondary);
+    }
+
+    .md-meta-mode button:hover:not(:disabled), .md-meta-add:hover {
+      color: var(--color-text);
+    }
+
+    .md-meta-mode button[aria-pressed="true"], .md-meta-tag-remove:hover,
+    .md-meta-remove:hover, .md-meta-error button:hover {
+      color: var(--color-text);
+      background-color: var(--meta-active);
+    }
+
+    :is(.md-meta-key-input, .md-meta-value-input, .md-meta-date, .md-meta-raw-input):focus {
+      color: var(--color-text);
+      background-color: var(--color-bg);
+    }
+  }
+}
+
+/* 论文样稿在 HTML 行内样式中使用中文字体名。部分系统按英文全名或
+   PostScript 名查找本机字面；别名沿用原字族，只读取读者已安装的字体。 */
+@font-face {
+  font-family: "方正公文黑体";
+  src: local("FZDocHei"), local("FZDHT--GBK1-0"), local("方正公文黑体");
+}
+
+@font-face {
+  font-family: "方正公文仿宋";
+  src: local("FZDocFangSong"), local("FZDFS--GBK1-0"), local("方正公文仿宋");
+}
+
+@font-face {
+  font-family: "华文黑体Bold";
+  src: local("STHeitiBold"), local("华文黑体Bold");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "华文仿宋";
+  src: local("STFangsong"), local("华文仿宋");
+}
+
+@font-face {
+  font-family: "华文仿宋";
+  src: local("STFangsong-Bold"), local("STFangsong Bold");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "仿宋";
+  src: local("FangSong"), local("仿宋");
+}
+
+@font-face {
+  font-family: "方正公文楷体";
+  src: local("FZDocKai"), local("FZDKT--GBK1-0"), local("方正公文楷体");
+}
+
+@font-face {
+  font-family: "华文楷体";
+  src: local("STKaiti"), local("华文楷体"), local("STKaiTi-Regular-SC");
+}
+
+/* Linux 即使同时装有家族宋，也优先用 Noto 或思源宋体绘制弯引号。 */
+@font-face {
+  font-family: "LaTeX Noto Quotes";
+  src: local("NotoSerifCJKsc-Regular"), local("SourceHanSerifSC-Regular"), local("NotoSerifSC-Regular");
+  unicode-range: U+2018-2019, U+201C-201D;
+}
+@font-face {
+  font-family: "LaTeX Noto Quotes";
+  src: local("NotoSerifCJKsc-Bold"), local("SourceHanSerifSC-Bold"), local("NotoSerifSC-Bold");
+  font-weight: 700;
+  unicode-range: U+2018-2019, U+201C-201D;
+}
+
+/* 只为中文单双弯引号借用本机宋体。其余字符继续使用对应段落的字体。 */
+@font-face {
+  font-family: "LaTeX CJK Quotes";
+  src: local("FmlSong-Regular"), local("STSongti-SC-Regular"), local("SimSun"),
+       local("NotoSerifCJKsc-Regular"), local("SourceHanSerifSC-Regular");
+  unicode-range: U+2018-2019, U+201C-201D;
+}
+
+@font-face {
+  font-family: "LaTeX CJK Quotes";
+  src: local("FmlSong-Black"), local("STSongti-SC-Bold"), local("NotoSerifCJKsc-Bold"),
+       local("SourceHanSerifSC-Bold"), local("SimSun");
+  font-weight: 700;
+  unicode-range: U+2018-2019, U+201C-201D;
+}
+
+:is(.ty-document, .typora-export-content) {
+  font-family: var(--ty-user-body-font, var(--latex-quotes, "LaTeX CJK Quotes"), var(--ty-body-font));
+}
+
+/* 行内字体类与中文字体名都使用本机字形。 */
+:is(.ty-document, .typora-export-content) {
+  .latex-heiti {
+    font-family: "方正公文黑体", var(--ty-user-body-font, var(--ty-body-font));
+  }
+
+  .latex-fangsong {
+    font-family: "方正公文仿宋", var(--ty-user-body-font, var(--ty-body-font));
+  }
+
+  .latex-kaiti {
+    font-family: "方正公文楷体", var(--ty-user-body-font, var(--ty-body-font));
+  }
+}
+
+/* 混排间距由排版引擎生成，保留源码、代码和公式中的原始空白。 */
+:is(.ty-document, .typora-export-content) :is(.md-p, .md-heading, .md-list-item, .md-table, .md-toc-content) {
+  text-autospace: normal;
+}
+
+:is(.ty-document, .typora-export-content) :is(code, pre, .md-code, .md-inline_math, .md-math-block, .md-fences) {
+  text-autospace: no-autospace;
+}
+
+/* 相邻正文让出这一侧的段距，由标题或公式控制留白。 */
+:is(.ty-document, .typora-export-content) {
+  > .md-p:has(+ :is(.md-h2, .md-h3, .md-h4, .md-h5, .md-h6, .md-math-block, .math-display)) {
+    margin-block-end: 0;
+  }
+
+  > :is(.md-h2, .md-h3, .md-h4, .md-h5, .md-h6, .md-math-block, .math-display) + .md-p {
+    margin-block-start: 0;
+  }
+
+  > :is(.md-math-block, .math-display) {
+    margin-block: var(--theme-display-math-space);
+  }
+}
+
+/* 已渲染的独立公式只由外距留白。编辑源码、空公式和横向滚动保留原生布局。 */
+@media screen {
+  .wb-editor-scroll .ty-document .md-math-block:not(
+    .md-math-block--source-selection, :has([contenteditable="true"])
+  ):has(> .md-math-block-preview mjx-container) {
+    padding-block: 0;
+    border-block-width: 0;
+
+    > .md-math-block-preview {
+      padding-block: 0;
+      min-height: 0;
+    }
+
+    > .md-math-block-preview > mjx-container[display="true"] {
+      margin-block: 0;
+      padding-block: 0;
+    }
+  }
+}
+
+/* Typora v2 按 16px 排图。下方的 .85 是图中文字相对正文的比例，调整时请同步修改打印规则。 */
+.ty-document .md-diagram:not(.md-diagram--fullscreen) [data-diagram-language="mermaid"] > .md-diagram-panel-preview {
+  min-width: 0;
+}
+
+.ty-document .md-diagram:not(.md-diagram--fullscreen) [data-diagram-language="mermaid"] > .md-diagram-panel-preview > svg,
+.typora-export-content .md-diagram-export--mermaid > svg {
+  --latex-diagram-font-size: calc(.85 * var(--ty-font-size));
+  zoom: tan(atan2(var(--latex-diagram-font-size), 16px));
+}
+
+@media screen {
+  /* 解除渲染器写在 SVG 上的行内宽度限制。宽图在图框内滚动。 */
+  .ty-document .md-diagram:not(.md-diagram--fullscreen) [data-diagram-language="mermaid"] > .md-diagram-panel-preview > svg,
+  .typora-export-content .md-diagram-export--mermaid > svg {
+    max-width: none !important;
+  }
+
+  .typora-export-content .md-diagram-export--mermaid {
+    overflow-x: auto;
+  }
+}
+
+@media print {
+  .typora-export-content .md-diagram-export--mermaid {
+    container-type: inline-size;
+  }
+
+  /* 每张图按同一栏宽计算字号，预留 52 个图中文字宽。超宽图沿用原生整图适配。 */
+  .typora-export-content .md-diagram-export--mermaid > svg {
+    --latex-diagram-font-size: min(calc(.85 * var(--ty-font-size)), calc(100cqi / 52));
+  }
+}
+
+/* 打印页边距依次为上、左右、下。要分开设置四边，按上、右、下、左填写。
+   如需跟随 Typora v2 的 PDF 导出设置，将下方声明改为 margin: auto;，再在导出设置中自定义页边距。
+   macOS 原生 PDF 需要保留无名的 @page 规则，才能在每页留边。纸型和方向沿用导出或打印对话框的选择。 */
+@page {
+  margin: 18mm 20mm 16mm;
+}
+
+/* macOS 打印单独建立一份完整文稿。解除窗口根元素的固定高度与裁切，
+   让系统在准备打印时就能测得文稿高度。 */
+html:has(> body.wb-printing),
+body.wb-printing {
+  height: auto;
+  overflow: visible;
+}
+body.wb-printing > .wb-print-surface {
+  display: block;
+}
+body.wb-printing > #root {
+  display: none;
+}
+
+@media print {
+  /* 如需每章另起一页，可取消下一行的注释。 */
+  /* .typora-export-content .md-h2 { break-before: page; } */
+  body.typora-export--styled .typora-export-content {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* 编号只计入顶层 Markdown 标题。虚拟占位可能隐藏前面的同级标题，此时暂停正文编号。
+   折叠只隐藏下级标题；[TOC] 自身包含完整标题列表，在每份目录中独立计数。 */
+.ty-document:not(:has([data-virtual-cid], [data-virtual-run], .md-heading-number)),
+.ty-document:not(:has(.md-heading-number)) .md-toc-content,
+.typora-export-content {
+  --latex-number-display: var(--theme-heading-number-display, inline);
+}
+
+:is(.ty-document, body:has(.typora-export-content), .md-toc-content) {
+  counter-reset: latex-h2 latex-h3 latex-h4 latex-h5 latex-h6;
+}
+
+:is(.ty-document > .md-heading, .typora-export-content .md-heading:not(.md-block .md-heading)).md-h1,
+.md-toc-content > .md-toc-h1 {
+  counter-set: latex-h2 0 latex-h3 0 latex-h4 0 latex-h5 0 latex-h6 0;
+}
+
+:is(.ty-document > .md-heading, .typora-export-content .md-heading:not(.md-block .md-heading)).md-h2,
+.md-toc-content > .md-toc-h2 {
+  counter-increment: latex-h2;
+  counter-set: latex-h3 0 latex-h4 0 latex-h5 0 latex-h6 0;
+  --latex-heading-label: counter(latex-h2);
+}
+
+:is(.ty-document > .md-heading, .typora-export-content .md-heading:not(.md-block .md-heading)).md-h3,
+.md-toc-content > .md-toc-h3 {
+  counter-increment: latex-h3;
+  counter-set: latex-h4 0 latex-h5 0 latex-h6 0;
+  --latex-heading-label: counter(latex-h2) "." counter(latex-h3);
+}
+
+:is(.ty-document > .md-heading, .typora-export-content .md-heading:not(.md-block .md-heading)).md-h4,
+.md-toc-content > .md-toc-h4 {
+  counter-increment: latex-h4;
+  counter-set: latex-h5 0 latex-h6 0;
+  --latex-heading-label: counter(latex-h2) "." counter(latex-h3) "." counter(latex-h4);
+}
+
+:is(.ty-document > .md-heading, .typora-export-content .md-heading:not(.md-block .md-heading)).md-h5,
+.md-toc-content > .md-toc-h5 {
+  counter-increment: latex-h5;
+  counter-set: latex-h6 0;
+  --latex-heading-label: counter(latex-h2) "." counter(latex-h3) "." counter(latex-h4) "." counter(latex-h5);
+}
+
+:is(.ty-document > .md-heading, .typora-export-content .md-heading:not(.md-block .md-heading)).md-h6,
+.md-toc-content > .md-toc-h6 {
+  counter-increment: latex-h6;
+  --latex-heading-label: counter(latex-h2) "." counter(latex-h3) "." counter(latex-h4) "." counter(latex-h5) "." counter(latex-h6);
+}
+
+/* 编辑器的标题文字被块元素包住，编号要在文字所在的行内绘制。 */
+.ty-document > .md-heading > .ty-inlines:not(:has(> .ty-line))::before,
+.ty-document > .md-heading > .ty-inlines > .ty-line:first-child::before,
+.typora-export-content .md-heading:not(.md-block .md-heading)::before,
+.md-toc-content > .md-toc-item > .md-toc-inner::before {
+  content: var(--latex-heading-label, none);
+  display: var(--latex-number-display, none);
+  margin-inline-end: 1em;
+}
+
+/* 章节编号单独放大，间距仍以标题字号为基准，行高由标题文字决定。 */
+.ty-document > .md-heading > .ty-inlines:not(:has(> .ty-line))::before,
+.ty-document > .md-heading > .ty-inlines > .ty-line:first-child::before,
+.typora-export-content .md-heading:not(.md-block .md-heading)::before {
+  --latex-heading-number-scale: 1.09;
+  font-size: calc(1em * var(--latex-heading-number-scale));
+  line-height: 0;
+  margin-inline-end: calc(1em / var(--latex-heading-number-scale));
+}
+
+/* Typora 原生编号使用相同的间距。 */
+.ty-document .md-heading-number {
+  margin-inline-end: 1em;
+}
+
+/* 标题专用的本机字形。把现成的粗黑体、公文楷体和公文仿宋映射到标题的
+   700 字重，避免额外描粗。没有系统标记的导出页也能按字形回退。 */
+@font-face {
+  font-family: "LaTeX Heading Hei";
+  src: local("STHeitiBold"), local("FZDocHei"), local("FZDHT--GBK1-0");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "LaTeX Heading Kai";
+  src: local("FZDocKai"), local("FZDKT--GBK1-0");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "LaTeX Heading FangSong";
+  src: local("FZDocFangSong"), local("FZDFS--GBK1-0");
+  font-weight: 700;
+}
+
+/* 兼容早期样稿中的 HTML 题名。 */
+.latex-paper-title h1 {
+  text-align: center;
+  font-size: var(--ty-h1-size);
+  font-weight: var(--ty-h1-weight, var(--ty-heading-weight, 700));
+}
+
+/* 中文候选字体只在对应标题内生效。Windows 由华文字体响应标题字重。
+   视图中指定的字体优先，自动时恢复 TOML 字体和各级中文字体。 */
+.latex-paper-title h1,
+:is(.ty-document, .typora-export-content) :is(.md-h1, .md-h2, .md-h3) {
+  --latex-heading-cjk: "LaTeX Heading Hei", "STHeitiBold", "FZDocHei", "华文黑体", "SimHei", "Noto Sans CJK SC", "Source Han Sans SC";
+  font-family: var(--ty-user-body-font, var(--latex-quotes, "LaTeX CJK Quotes"), var(--ty-heading-font), var(--latex-heading-cjk), sans-serif);
+
+  :root:is([data-os="win"], [data-os="windows"]) & {
+    --latex-heading-cjk: "华文黑体", "STHeiti", "黑体", "SimHei", "Microsoft YaHei", "Noto Sans CJK SC";
+  }
+  :root[data-os="linux"] & {
+    --latex-heading-cjk: "Noto Sans CJK SC", "Source Han Sans SC", "Noto Sans SC";
+  }
+}
+
+:is(.ty-document, .typora-export-content) .md-h4 {
+  --latex-heading-cjk: "LaTeX Heading Kai", "FZDocKai", "华文楷体", "KaiTi", "Noto Serif CJK SC";
+  font-family: var(--ty-user-body-font, var(--latex-quotes, "LaTeX CJK Quotes"), var(--theme-kai-heading-font), var(--latex-heading-cjk), serif);
+
+  :root:is([data-os="win"], [data-os="windows"]) & {
+    --latex-heading-cjk: "华文楷体", "STKaiti", "楷体", "KaiTi", var(--latex-body-cjk);
+  }
+}
+
+:is(.ty-document, .typora-export-content) :is(.md-h5, .md-h6) {
+  --latex-heading-cjk: "LaTeX Heading FangSong", "FZDocFangSong", "华文仿宋", "STFangsong", "FangSong", "Noto Serif CJK SC";
+  font-family: var(--ty-user-body-font, var(--latex-quotes, "LaTeX CJK Quotes"), var(--theme-fangsong-heading-font), var(--latex-heading-cjk), serif);
+
+  :root:is([data-os="win"], [data-os="windows"]) & {
+    --latex-heading-cjk: "华文仿宋", "STFangsong", "仿宋", "FangSong", var(--latex-body-cjk);
+  }
+}
+
+:root[data-os="linux"] :is(.ty-document, .typora-export-content) :is(.md-h4, .md-h5, .md-h6) {
+  --latex-heading-cjk: var(--latex-body-cjk);
+}
+
+:is(.ty-document, .typora-export-content) .md-blockquote {
+  font-family: var(--ty-user-body-font, var(--latex-quotes, "LaTeX CJK Quotes"), var(--theme-quote-font));
+  margin-block: var(--theme-block-gap);
+  font-size: var(--theme-quote-font-size);
+}
+
+:is(.ty-document, .typora-export-content) .md-blockquote .md-blockquote {
+  font-size: inherit;
+}
+
+/* 保留编辑器原有的标记栏和手柄坐标。序号取自列表项本身；
+   WebKit 在父项末尾的 ::after 读取 list-item 时可能取到子列表的计数。 */
+@counter-style latex-editor-decimal { system: extends decimal; suffix: ".\2002"; }
+@counter-style latex-editor-alpha { system: extends lower-alpha; prefix: "("; suffix: ")\2002"; }
+@counter-style latex-editor-roman { system: extends lower-roman; suffix: ".\2002"; }
+@counter-style latex-editor-capital { system: extends upper-alpha; suffix: ".\2002"; }
+
+.ty-document ol.md-list { list-style-type: latex-editor-decimal; }
+.ty-document ol.md-list ol.md-list { list-style-type: latex-editor-alpha; }
+.ty-document ol.md-list ol.md-list ol.md-list { list-style-type: latex-editor-roman; }
+.ty-document ol.md-list ol.md-list ol.md-list ol.md-list { list-style-type: latex-editor-capital; }
+
+.ty-document ol.md-list > .md-list-item::marker {
+  content: normal;
+  color: var(--ty-list-marker-color, var(--color-muted));
+  font-variant-numeric: tabular-nums;
+}
+
+/* XeLaTeX / ctexart，家族宋五号。offset 是符号中心相对中文字面中心的偏移。 */
+:is(.ty-document, .typora-export-content) {
+  ul.md-list {
+    --latex-list-style: "•";
+    --latex-list-weight: normal;
+    --latex-offset: .068em;
+    --latex-bullet-text: "";
+    --latex-bullet-padding: 0em;
+    --latex-bullet-ink: radial-gradient(circle, currentColor .129em, transparent .159em);
+  }
+  ul.md-list ul.md-list {
+    --latex-list-style: "–";
+    --latex-list-weight: bold;
+    --latex-offset: .024em;
+    --latex-bullet-ink: linear-gradient(transparent calc(50% - .033em), currentColor calc(50% - .003em),
+      currentColor calc(50% + .003em), transparent calc(50% + .033em)) center / .575em 100% no-repeat;
+  }
+  ul.md-list ul.md-list ul.md-list {
+    --latex-list-style: "∗";
+    --latex-list-weight: normal;
+    --latex-offset: .049em;
+    --latex-bullet-ink: none;
+    --latex-bullet-text: var(--latex-list-style);
+    --latex-bullet-padding: .49em;
+  }
+  ul.md-list ul.md-list ul.md-list ul.md-list {
+    --latex-list-style: "·";
+    --latex-offset: -.042em;
+    --latex-bullet-text: "";
+    --latex-bullet-padding: 0em;
+    --latex-bullet-ink: radial-gradient(circle, currentColor .038em, transparent .068em);
+  }
+}
+
+/* 标记和悬停底色共用一个圆心，保留原生手柄和折叠按钮。 */
+:root:not([data-ty-list-bullet]) .ty-document ul.md-list > .md-list-item:not(.md-task-list-item) {
+  --latex-axis: -1em;
+  --latex-center: calc(.14em + var(--latex-offset));
+
+  &::after {
+    content: var(--latex-bullet-text);
+    display: grid;
+    place-content: center;
+    padding-block-end: var(--latex-bullet-padding);
+    color: var(--ty-list-marker-color, currentColor);
+    inset-inline: auto calc(100% - var(--latex-axis) - .64em);
+    top: calc(.21em + (1lh - 1.28em) / 2 + var(--latex-center));
+    width: 1.28em;
+    height: 1.28em;
+    border: 0;
+    border-radius: 50%;
+    background: var(--latex-bullet-ink);
+    box-shadow: none;
+  }
+
+  &:is(:has(> .md-list-marker-handle:hover), [data-on-drag="true"])::after {
+    background-color: color-mix(in srgb, var(--color-muted) 20%, transparent);
+  }
+}
+
+/* 仅下移可见框和勾，原来的 input 仍负责点击、焦点和键盘操作。 */
+.ty-document .md-task-list-item > .md-task-list-control {
+  --latex-check-shift: .14em;
+  border-color: transparent;
+  background: transparent;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid color-mix(in srgb, var(--color-text) 30%, transparent);
+    border-radius: inherit;
+    translate: 0 var(--latex-check-shift);
+  }
+  &:hover::before, &:checked::before { border-color: var(--color-accent); }
+  &:checked::before { background: var(--color-accent); }
+  &:checked::after { translate: 0 var(--latex-check-shift); }
+}
+
+/* 指引线对准标记，子项箭头沿用父项的轴线。只移动图形，不改变按钮的命中区域。 */
+.ty-document .md-list > .md-list-item {
+  --latex-axis: var(--md-list-item-marker-offset);
+  --latex-center: 0em;
+
+  &.md-foldable::before {
+    inset-inline-start: calc(var(--latex-axis) - .5px);
+    top: calc(.21em + .5lh + var(--latex-center) + .8em);
+    bottom: calc(.21em + .5lh - .64em);
+  }
+
+  > .md-list {
+    --latex-arrow-shift: calc(var(--latex-axis) - var(--md-list-item-marker-offset));
+  }
+
+  > .md-fold-toggle::before {
+    translate: var(--latex-arrow-shift, 0px) var(--latex-center);
+  }
+}
+
+.ty-document .md-list > .md-task-list-item {
+  --latex-axis: -1em;
+  --latex-center: .14em;
+}
+
+.ty-document ol.md-list > .md-list-item {
+  --latex-axis: calc((-.5em - var(--md-list-indent)) / 2);
+  --latex-center: .14em;
+
+  &::after {
+    content: "";
+    inset-inline: auto calc(100% + var(--latex-number-gap, .5em));
+    width: calc(var(--md-list-indent) - var(--latex-number-trim, .5em));
+    top: calc(.21em + (1lh - 1.28em) / 2 + var(--latex-center));
+    height: 1.28em;
+  }
+}
+
+/* 括号下沿低于数字。背景等高，仅将二级底色下移至括号中心。 */
+.ty-document ol.md-list ol.md-list {
+  --latex-label: "(" counter(list-item, lower-alpha) ")";
+  --latex-label-min: 1.55em;
+  --latex-label-shift: .2em;
+}
+.ty-document ol.md-list ol.md-list ol.md-list {
+  --latex-label: counter(list-item, lower-roman) ".";
+  --latex-label-min: 1em;
+  --latex-label-shift: 0em;
+}
+.ty-document ol.md-list ol.md-list ol.md-list ol.md-list {
+  --latex-label: counter(list-item, upper-alpha) ".";
+}
+
+.ty-document ol.md-list ol.md-list > .md-list-item:is(:has(> .md-list-marker-handle:hover), [data-on-drag="true"])::after {
+  content: var(--latex-label) / "";
+  -webkit-text-fill-color: transparent;
+  user-select: none;
+  inset-inline: auto calc(100% + var(--latex-nested-gap, .4em));
+  width: max-content;
+  min-width: calc(var(--latex-label-min) - var(--latex-label-trim, 0em));
+  translate: 0 var(--latex-label-shift);
+  box-sizing: border-box;
+  padding-inline: var(--latex-label-padding, .1em);
+  line-height: 1.28em;
+}
+
+/* macOS WebKit 的外置编号比 Chromium 更靠近正文。只校正底色，保留手柄和文字坐标。 */
+@supports (font: -apple-system-body) {
+  .ty-document ol.md-list {
+    --latex-number-gap: .29em;
+    --latex-number-trim: .72em;
+    --latex-nested-gap: .29em;
+    --latex-label-trim: .2em;
+    --latex-label-padding: 0em;
+  }
+}
+
+/* Typora v2 把排序手柄放在缩放正文之外。普通状态对齐第一行，展开时覆盖整组。 */
+.ty-document:has(.md-task-list-item.ty-drag-gutter-active, .md-list.ty-drag-gutter-active > .md-task-list-item:first-child) ~ .ty-mouse-gutter {
+  --latex-zoom: var(--paper-scale, 1);
+  --latex-row-shift: calc((.5lh + .14em) * (var(--latex-zoom) - 1));
+
+  &:not(.ty-mouse-gutter-expanded) > .ty-mouse-gutter-visual {
+    top: calc(50% - .5em * var(--latex-zoom) + var(--latex-row-shift));
+    bottom: calc(50% - .5em * var(--latex-zoom) - var(--latex-row-shift));
+  }
+
+  &.ty-mouse-gutter-expanded > .ty-mouse-gutter-visual {
+    top: calc((.21em + .5lh - .5em + .14em) * var(--latex-zoom));
+    bottom: calc((.21em + .5lh - .5em - .14em) * var(--latex-zoom));
+  }
+}
+
+/* 标记的后缀仅含标点，标记与正文之间的空白由列表项的 0.5em 内边距给出。 */
+@counter-style latex-decimal { system: extends decimal; suffix: "."; }
+@counter-style latex-alpha   { system: extends lower-alpha; prefix: "("; suffix: ")"; }
+@counter-style latex-roman   { system: extends lower-roman; suffix: "."; }
+@counter-style latex-capital { system: extends upper-alpha; suffix: "."; }
+
+/* LaTeX 单栏 article：缩进按总层级，标记分别按 enumerate / itemize 的层级。 */
+.typora-export-content {
+  .md-list {
+    --latex-list-indent: 2.5em;
+    --md-list-indent: var(--latex-list-indent);
+    margin-block: 0;
+    padding-inline-start: calc(var(--md-list-indent) - .5em);
+  }
+
+  .md-list .md-list { --latex-list-indent: 2.2em; }
+  .md-list .md-list .md-list { --latex-list-indent: 1.87em; }
+  .md-list .md-list .md-list .md-list { --latex-list-indent: 1.7em; }
+
+  ol.md-list {
+    --md-list-indent: max(var(--latex-list-indent), calc((var(--md-list-marker-digits, 1) + 1) * 1ch + .5em));
+    --latex-list-style: latex-decimal;
+  }
+  ol.md-list ol.md-list { --latex-list-style: latex-alpha; }
+  ol.md-list ol.md-list ol.md-list { --latex-list-style: latex-roman; }
+  ol.md-list ol.md-list ol.md-list ol.md-list { --latex-list-style: latex-capital; }
+
+  .md-list > .md-list-item {
+    position: relative;
+    margin-block: 0.2em;
+    padding-block: 0;
+    padding-inline-start: .5em;
+    list-style: outside var(--latex-list-style);
+  }
+
+  .md-list > .md-task-list-item { list-style: none; }
+  .md-list-item > .md-p { margin-block: 0; }
+  .md-list > .md-list-item::marker {
+    content: normal;
+    color: var(--ty-list-marker-color, currentColor);
+    font-size: 1em;
+    font-weight: normal;
+  }
+  ul.md-list > .md-list-item::marker { font-weight: var(--latex-list-weight); }
+}
+
+/* 导出保留可选中的字符。 */
+:root:not([data-ty-list-bullet]) .typora-export-content ul.md-list > .md-list-item:not(.md-task-list-item) {
+  list-style: none;
+  &::before {
+    content: var(--latex-list-style);
+    position: absolute;
+    inset-inline-end: 100%;
+    top: 0;
+    font-weight: var(--latex-list-weight);
+    color: var(--ty-list-marker-color, currentColor);
+  }
+}
+
+/* theme.toml 显式选用 Typora 的统一项目符号时，尊重该选择。 */
+:root[data-ty-list-bullet="disc"] .typora-export-content ul.md-list > .md-list-item { --latex-list-style: "•"; --latex-list-weight: normal; }
+:root[data-ty-list-bullet="circle"] .typora-export-content ul.md-list > .md-list-item { --latex-list-style: "○"; --latex-list-weight: normal; }
+:root[data-ty-list-bullet="square"] .typora-export-content ul.md-list > .md-list-item { --latex-list-style: "▪"; --latex-list-weight: normal; }
+
+.typora-export-content .md-task-list-item > .md-task-list-control {
+  position: absolute;
+  inset-inline-start: auto;
+  inset-inline-end: 100%;
+  top: .65em;
+  margin: 0;
+}
+
+/* 行手柄以外层表块为原点。窄表连同容器居中，溢出时沿用编辑器的滚动布局。 */
+.ty-document .md-table:not(.ty-table-overflowing) {
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.typora-export-content .md-table {
+  margin-block: 1em;
+}
+:is(.ty-document, .typora-export-content) .md-table-grid {
+  width: auto;
+  min-width: 0;
+  margin: 0 auto;
+  font-size: 1em;
+  border-spacing: 0;
+}
+
+:is(.ty-document, .typora-export-content) .md-table-grid :is(th, td) {
+  padding: 2px 6px;
+  text-align: center;
+}
+
+:is(.ty-document, .typora-export-content) .md-table-grid th {
+  padding-block: 0;
+  font-family: var(--ty-user-body-font, var(--latex-quotes, "LaTeX CJK Quotes"), var(--theme-table-header-font));
+}
+
+/* 三线表的顶线和底线共用 border-block，表头下方的细线由 th 的 border-bottom 控制。
+   CLI 单独加载主题 CSS 时没有 data-ty-table，沿用默认三线表。 */
+:root:is([data-ty-table="lines"], :not([data-ty-table])) .md-table-grid {
+  border-block: 1.2pt solid var(--color-table-border, currentColor);
+}
+
+:root:is([data-ty-table="lines"], :not([data-ty-table])) .md-table-grid tr > :is(th, td) {
+  border: 0;
+  border-radius: 0;
+}
+
+:root:is([data-ty-table="lines"], :not([data-ty-table])) .md-table-grid tr > th {
+  border-bottom: 0.5pt solid var(--color-table-border, currentColor);
+}
+
+/* 封面和配图用 HTML 表格布局，行内指定的填写下划线仍有优先权。 */
+.md-html-block-preview :is(.cover table, table[role="presentation"]) td {
+  border: 0;
+  padding: 2px;
+  background: transparent;
+  border-radius: 0;
+  text-align: inherit;
+}
+
+@media print {
+  :is(.typora-export-content, .wb-print-surface) .md-table-scroll {
+    overflow: visible;
+  }
+
+  :is(.typora-export-content, .wb-print-surface) :is(.md-table-grid tr, table[role="presentation"]) {
+    break-inside: avoid;
+  }
+}
+
+/* 仅在导出页将目录项分行，保留编辑器的目录布局。 */
+.typora-export-content .md-toc-content > [role="listitem"] {
+  display: block;
+  padding-inline-start: calc(var(--md-toc-depth, 0) * 1.2em);
+}
+
+/* 题注和署名本身只占一行。去掉 HTML 块的默认留白，
+   正文段距及表格自身的间距仍由相邻段落和表格控制。 */
+:is(.ty-document, .typora-export-content) .md-html-block:has(
+  > .md-html-block-preview > :is(
+    center, p[align="center" i], div[align="center" i],
+    div[style^="text-align:center" i], div[style^="text-align: center" i]
+  ):only-child:not(.cover),
+  > .md-html-block-preview > div:only-child:not(.cover) > center
+) {
+  margin-block: 0;
+  padding-block: 0;
+
+  & + .md-table { margin-block-start: .25em; }
+}
+
+/* 导出器为所有 p 指定正文对齐方式；给 HTML 显式设置的居中段落单独排版。 */
+:is(.ty-document, .typora-export-content) .md-html-block-preview > p[align="center" i] {
+  margin-block: 0;
+  text-align: center;
+}
+
+/* Typora v2 同时导出 HTML 块的预览和编辑源码。保留预览与普通围栏代码。 */
+:is(.typora-export-content, .wb-print-surface) .md-html-block-preview + .md-html-block-inner {
+  display: none;
+}
