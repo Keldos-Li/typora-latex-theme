@@ -316,6 +316,13 @@
   text-autospace: no-autospace;
 }
 
+/* 宋体字面上方留白较多，只收紧高亮底色，不移动文字。 */
+:is(.ty-document, .typora-export-content) mark {
+  padding: 0 .1em .025em;
+  border-radius: 0;
+  background: linear-gradient(transparent .225em, var(--color-highlight-bg, #fff3bf) .225em);
+}
+
 /* 行内代码与正文之间留出间距，有背景时再加左右内边距。 */
 :is(.ty-document, .typora-export-content) code.md-code {
   color: inherit;
@@ -622,14 +629,22 @@ body.wb-printing > #root {
   --latex-heading-cjk: var(--latex-body-cjk);
 }
 
-:is(.ty-document, .typora-export-content) .md-blockquote {
+/* 引文两侧各留 indent，竖线计入左侧缩进。嵌套引文只增加左侧缩进。 */
+:root :is(.ty-document, .typora-export-content) .md-blockquote {
   font-family: var(--ty-user-body-font, var(--latex-quotes, "LaTeX CJK Quotes"), var(--theme-quote-font));
-  margin-block: var(--theme-block-gap);
   font-size: var(--theme-quote-font-size);
+  margin-block: var(--theme-block-gap);
+  margin-inline: 0;
+  padding-inline: var(--ty-blockquote-indent, 2em);
+
+  .md-blockquote {
+    font-size: inherit;
+    padding-inline-end: 0;
+  }
 }
 
-:is(.ty-document, .typora-export-content) .md-blockquote .md-blockquote {
-  font-size: inherit;
+:root[data-ty-blockquote="bar"] :is(.ty-document, .typora-export-content) .md-blockquote {
+  padding-inline-start: calc(var(--ty-blockquote-indent, 2em) - var(--ty-blockquote-bar-width, 4px));
 }
 
 /* 保留编辑器原有的标记栏和手柄坐标。序号取自列表项本身；
