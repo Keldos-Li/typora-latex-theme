@@ -6,6 +6,31 @@ description = "适用于 Typora 的 LaTeX 中文样式主题"
 color-scheme = "auto"
 css = "theme.css"
 
+# 主题内的 "Latin Modern Roman" 对应随包提供的 Paper Roman。更换西文字体时，修改下方 [vars] 中的字体顺序即可。
+[[fonts]]
+family = "Latin Modern Roman"
+src = "fonts/paper-roman-regular.woff2"
+weight = 400
+style = "normal"
+
+[[fonts]]
+family = "Latin Modern Roman"
+src = "fonts/paper-roman-italic.woff2"
+weight = 400
+style = "italic"
+
+[[fonts]]
+family = "Latin Modern Roman"
+src = "fonts/paper-roman-bold.woff2"
+weight = 700
+style = "normal"
+
+[[fonts]]
+family = "Latin Modern Roman"
+src = "fonts/paper-roman-bolditalic.woff2"
+weight = 700
+style = "italic"
+
 [vars]
 # 字体从左到右按字形回退。西文放在中文前面，避免中文字体同时接管英文和数字。
 # 例如，正文改用 Times New Roman 和宋体，可写成 '"Times New Roman", "SimSun", serif'。

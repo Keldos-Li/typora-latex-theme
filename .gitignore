@@ -1,4 +1,5 @@
 Fonts/
+!/src/themes/latex/fonts/
 **/build/
 **/.sass-cache/
 **/latex-theme/

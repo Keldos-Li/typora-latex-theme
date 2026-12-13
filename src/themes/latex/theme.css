@@ -439,6 +439,8 @@ body.wb-printing > #root {
 .ty-document > .md-heading > .ty-inlines > .ty-line:first-child::before,
 .typora-export-content .md-heading:not(.md-block .md-heading)::before {
   --latex-heading-number-scale: 1.09;
+  /* 抵消约一半西文字形下移量，只移动章节编号，不影响行高和目录。 */
+  vertical-align: 0.04em;
   font-size: calc(1em * var(--latex-heading-number-scale));
   line-height: 0;
   margin-inline-end: calc(1em / var(--latex-heading-number-scale));
@@ -758,7 +760,7 @@ body.wb-printing > #root {
   ul.md-list > .md-list-item::marker { font-weight: var(--latex-list-weight); }
 }
 
-/* 导出保留可选中的字符。 */
+/* 导出保留可选中的字符。抵消主题西文 17/16 倍缩放与基线偏移。 */
 :root:not([data-ty-list-bullet]) .typora-export-content ul.md-list > .md-list-item:not(.md-task-list-item) {
   list-style: none;
   &::before {
@@ -768,6 +770,8 @@ body.wb-printing > #root {
     top: 0;
     font-weight: var(--latex-list-weight);
     color: var(--ty-list-marker-color, currentColor);
+    transform: translateY(-.05em) scale(calc(16 / 17));
+    transform-origin: right center;
   }
 }
 
