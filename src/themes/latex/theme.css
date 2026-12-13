@@ -647,7 +647,23 @@ body.wb-printing > #root {
   padding-inline-start: calc(var(--ty-blockquote-indent, 2em) - var(--ty-blockquote-bar-width, 4px));
 }
 
-/* 保留编辑器原有的标记栏和手柄坐标。序号取自列表项本身；
+/* 每级文字缩进两个汉字，标记占用缩进区。相邻列表沿用列表项的间距。 */
+:is(.ty-document, .typora-export-content) {
+  .md-list {
+    --md-list-indent: 2em;
+    margin-block: 0;
+    padding-inline-start: var(--md-list-indent);
+  }
+
+  .md-list > .md-list-item {
+    margin-block: .2em;
+    padding-block: 0;
+  }
+
+  .md-list-item > .md-p { margin-block: 0; }
+}
+
+/* 序号取自列表项本身；
    WebKit 在父项末尾的 ::after 读取 list-item 时可能取到子列表的计数。 */
 @counter-style latex-editor-decimal { system: extends decimal; suffix: ".\2002"; }
 @counter-style latex-editor-alpha { system: extends lower-alpha; prefix: "("; suffix: ")\2002"; }
@@ -711,7 +727,7 @@ body.wb-printing > #root {
     padding-block-end: var(--latex-bullet-padding);
     color: var(--ty-list-marker-color, currentColor);
     inset-inline: auto calc(100% - var(--latex-axis) - .64em);
-    top: calc(.21em + (1lh - 1.28em) / 2 + var(--latex-center));
+    top: calc((1lh - 1.28em) / 2 + var(--latex-center));
     width: 1.28em;
     height: 1.28em;
     border: 0;
@@ -728,6 +744,7 @@ body.wb-printing > #root {
 /* 仅下移可见框和勾，原来的 input 仍负责点击、焦点和键盘操作。 */
 .ty-document .md-task-list-item > .md-task-list-control {
   --latex-check-shift: .14em;
+  top: calc((1lh - 1em) / 2);
   border-color: transparent;
   background: transparent;
   &::before {
@@ -743,23 +760,24 @@ body.wb-printing > #root {
   &:checked::after { translate: 0 var(--latex-check-shift); }
 }
 
-/* 指引线对准标记，子项箭头沿用父项的轴线。只移动图形，不改变按钮的命中区域。 */
+/* 竖线穿过父项标记的中心，子项的折叠按钮与竖线对齐。 */
+.ty-document .md-list {
+  --md-list-parent-marker-offset: -1em;
+}
+
 .ty-document .md-list > .md-list-item {
   --latex-axis: var(--md-list-item-marker-offset);
   --latex-center: 0em;
 
-  &.md-foldable::before {
-    inset-inline-start: calc(var(--latex-axis) - .5px);
-    top: calc(.21em + .5lh + var(--latex-center) + .8em);
-    bottom: calc(.21em + .5lh - .64em);
-  }
+  > .md-list-marker-handle,
+  &.md-foldable > .md-fold-toggle { top: 0; }
 
   > .md-list {
-    --latex-arrow-shift: calc(var(--latex-axis) - var(--md-list-item-marker-offset));
+    --md-list-parent-marker-offset: var(--latex-axis);
   }
 
   > .md-fold-toggle::before {
-    translate: var(--latex-arrow-shift, 0px) var(--latex-center);
+    translate: 0 var(--latex-center);
   }
 }
 
@@ -768,55 +786,77 @@ body.wb-printing > #root {
   --latex-center: .14em;
 }
 
-.ty-document ol.md-list > .md-list-item {
-  --latex-axis: calc((-.5em - var(--md-list-indent)) / 2);
-  --latex-center: .14em;
+.ty-document ul.md-list > .md-list-item.md-foldable::before,
+.ty-document ol.md-list > .md-list-item.md-foldable::after {
+  inset-inline-start: calc(var(--latex-axis) - .5px);
+  top: calc(.5lh + var(--latex-center) + .76em);
+  bottom: calc(.5lh - .64em);
+}
 
-  &::after {
-    content: "";
-    inset-inline: auto calc(100% + var(--latex-number-gap, .5em));
-    width: calc(var(--md-list-indent) - var(--latex-number-trim, .5em));
-    top: calc(.21em + (1lh - 1.28em) / 2 + var(--latex-center));
-    height: 1.28em;
+/* ::marker 留出半个字的间距。按各级编号的字宽定位指引线。 */
+.ty-document ol.md-list {
+  --latex-label: counter(list-item) ".";
+  --latex-label-axis: -.9em;
+  --latex-label-padding: .215em .2em;
+  --latex-label-shift: .18em;
+}
+
+.ty-document ol.md-list ol.md-list {
+  --latex-label: "(" counter(list-item, lower-alpha) ")";
+  --latex-label-axis: -1.15em;
+  --latex-label-padding: .145em .2em;
+  --latex-label-shift: .27em;
+}
+
+.ty-document ol.md-list ol.md-list ol.md-list {
+  --latex-label: counter(list-item, lower-roman) ".";
+  --latex-label-axis: -.8em;
+  --latex-label-padding: .26em .2em;
+  --latex-label-shift: .18em;
+}
+
+.ty-document ol.md-list ol.md-list ol.md-list ol.md-list {
+  --latex-label: counter(list-item, upper-alpha) ".";
+  --latex-label-axis: -1em;
+  --latex-label-padding: .24em .2em;
+}
+
+.ty-document ol.md-list > .md-list-item {
+  --latex-axis: var(--latex-label-axis);
+  --latex-center: var(--latex-label-shift);
+
+  &::after { content: none; }
+
+  /* 在子列表之前读取当前项的序号，按与 ::marker 相同的字形撑开底色。 */
+  &:is(:has(> .md-list-marker-handle:hover), [data-on-drag="true"])::before {
+    content: var(--latex-label) / "";
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    color: transparent;
+    font-variant-numeric: tabular-nums;
+    inset-inline: auto calc(100% + .3em);
+    top: calc(.5lh + var(--latex-center) - .68em);
+    width: max-content;
+    height: 1.36em;
+    padding-inline: var(--latex-label-padding);
+    border: 0;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--color-muted) 20%, transparent);
   }
 }
 
-/* 括号下沿低于数字。背景等高，仅将二级底色下移至括号中心。 */
-.ty-document ol.md-list ol.md-list {
-  --latex-label: "(" counter(list-item, lower-alpha) ")";
-  --latex-label-min: 1.55em;
-  --latex-label-shift: .2em;
-}
-.ty-document ol.md-list ol.md-list ol.md-list {
-  --latex-label: counter(list-item, lower-roman) ".";
-  --latex-label-min: 1em;
-  --latex-label-shift: 0em;
-}
-.ty-document ol.md-list ol.md-list ol.md-list ol.md-list {
-  --latex-label: counter(list-item, upper-alpha) ".";
-}
-
-.ty-document ol.md-list ol.md-list > .md-list-item:is(:has(> .md-list-marker-handle:hover), [data-on-drag="true"])::after {
-  content: var(--latex-label) / "";
-  -webkit-text-fill-color: transparent;
-  user-select: none;
-  inset-inline: auto calc(100% + var(--latex-nested-gap, .4em));
-  width: max-content;
-  min-width: calc(var(--latex-label-min) - var(--latex-label-trim, 0em));
-  translate: 0 var(--latex-label-shift);
-  box-sizing: border-box;
-  padding-inline: var(--latex-label-padding, .1em);
-  line-height: 1.28em;
-}
-
-/* macOS WebKit 的外置编号比 Chromium 更靠近正文。只校正底色，保留手柄和文字坐标。 */
-@supports (font: -apple-system-body) {
-  .ty-document ol.md-list {
-    --latex-number-gap: .29em;
-    --latex-number-trim: .72em;
-    --latex-nested-gap: .29em;
-    --latex-label-trim: .2em;
-    --latex-label-padding: 0em;
+/* 有序列表的 ::before 用于底色，折叠指引线改由 ::after 绘制。 */
+.ty-document :is(ol.md-list > .md-list-item.ty-drag-gutter-active,
+                 ol.md-list.ty-drag-gutter-active > .md-list-item:first-child).md-foldable:not(.md-collapsed) {
+  &::before { border: 0; }
+  &::after {
+    content: "";
+    border-inline-start: 1px solid #d4d4d4;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    @media (prefers-color-scheme: dark) { border-inline-start-color: #4a4a4a; }
   }
 }
 
@@ -831,8 +871,8 @@ body.wb-printing > #root {
   }
 
   &.ty-mouse-gutter-expanded > .ty-mouse-gutter-visual {
-    top: calc((.21em + .5lh - .5em + .14em) * var(--latex-zoom));
-    bottom: calc((.21em + .5lh - .5em - .14em) * var(--latex-zoom));
+    top: calc((.5lh - .5em + .14em) * var(--latex-zoom));
+    bottom: calc((.5lh - .5em - .14em) * var(--latex-zoom));
   }
 }
 
@@ -842,21 +882,12 @@ body.wb-printing > #root {
 @counter-style latex-roman   { system: extends lower-roman; suffix: "."; }
 @counter-style latex-capital { system: extends upper-alpha; suffix: "."; }
 
-/* LaTeX 单栏 article：缩进按总层级，标记分别按 enumerate / itemize 的层级。 */
 .typora-export-content {
   .md-list {
-    --latex-list-indent: 2.5em;
-    --md-list-indent: var(--latex-list-indent);
-    margin-block: 0;
     padding-inline-start: calc(var(--md-list-indent) - .5em);
   }
 
-  .md-list .md-list { --latex-list-indent: 2.2em; }
-  .md-list .md-list .md-list { --latex-list-indent: 1.87em; }
-  .md-list .md-list .md-list .md-list { --latex-list-indent: 1.7em; }
-
   ol.md-list {
-    --md-list-indent: max(var(--latex-list-indent), calc((var(--md-list-marker-digits, 1) + 1) * 1ch + .5em));
     --latex-list-style: latex-decimal;
   }
   ol.md-list ol.md-list { --latex-list-style: latex-alpha; }
@@ -865,14 +896,11 @@ body.wb-printing > #root {
 
   .md-list > .md-list-item {
     position: relative;
-    margin-block: 0.2em;
-    padding-block: 0;
     padding-inline-start: .5em;
     list-style: outside var(--latex-list-style);
   }
 
   .md-list > .md-task-list-item { list-style: none; }
-  .md-list-item > .md-p { margin-block: 0; }
   .md-list > .md-list-item::marker {
     content: normal;
     color: var(--ty-list-marker-color, currentColor);
