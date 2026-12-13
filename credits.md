@@ -12,7 +12,7 @@
 [@LAN DU](https://zhuanlan.zhihu.com/p/158767474) [du33169/typora-theme-essay_cn](https://github.com/du33169/typora-theme-essay_cn)  
 
 > 1.  各级标题选取合适字体，更加美观
->2.  标题自动编号，又有了不必打开Word的理由
+> 2.  标题自动编号，又有了不必打开Word的理由
 > 3.  图表下方自动编号，专业严谨（图片编号暂无法导出）
 > 4.  表格采用三线表，简洁清晰
 > 5.  目录样式覆盖，规范大气
