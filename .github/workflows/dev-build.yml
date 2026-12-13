@@ -4,33 +4,24 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
 
-env:
-  DART_SASS_VERSION: 1.99.0
+permissions:
+  contents: read
 
 jobs:
-  compile:
+  extension:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-      - name: Install Dart Sass
-        uses: robinraju/release-downloader@v1
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
-          repository: 'sass/dart-sass'
-          tag: ${{ env.DART_SASS_VERSION }}
-          fileName: "dart-sass-${{ env.DART_SASS_VERSION }}-linux-x64.tar.gz"
-          extract: true
-      - name: Add Binary to PATH
+          python-version: '3.12'
+      - name: Build and check Typora 2 extension
         run: |
-          ln -s "$GITHUB_WORKSPACE/dart-sass/sass" "$GITHUB_WORKSPACE/dart-sass/dart-sass"
-          echo "$GITHUB_WORKSPACE/dart-sass" >> "$GITHUB_PATH"
-      - name: Compile
-        run: |
-          cd ./legacy
-          make -j3
-      - name: Upload Artifact
-        uses: actions/upload-artifact@v7
+          python3 scripts/package-extension.py
+          node --check src/outline/outline.js
+          unzip -t dist/typora-latex.typora-extension
+      - uses: actions/upload-artifact@v7
         with:
-          name: my-artifact
-          path: |
-            ./legacy/latex-theme/*
+          name: typora-latex
+          path: dist/typora-latex.typora-extension
+          if-no-files-found: error

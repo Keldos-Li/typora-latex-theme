@@ -5,32 +5,37 @@ on:
     tags:
       - v*
 
-env:
-  DART_SASS_VERSION: 1.99.0
+permissions:
+  contents: write
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-      - name: Install Dart Sass
-        uses: robinraju/release-downloader@v1
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
-          repository: 'sass/dart-sass'
-          tag: ${{ env.DART_SASS_VERSION }}
-          fileName: "dart-sass-${{ env.DART_SASS_VERSION }}-linux-x64.tar.gz"
-          extract: true
-      - name: Add Binary to PATH
+          python-version: '3.12'
+      - name: Build and check Typora 2 extension
         run: |
-          ln -s "$GITHUB_WORKSPACE/dart-sass/sass" "$GITHUB_WORKSPACE/dart-sass/dart-sass"
-          echo "$GITHUB_WORKSPACE/dart-sass" >> "$GITHUB_PATH"
-      - name: Compile
-        run: |
-          cd ./legacy
-          make all-and-compress -j3
-      - name: Release
-        uses: softprops/action-gh-release@v3
-        if: startsWith(github.ref, 'refs/tags/')
+          python3 scripts/package-extension.py
+          node --check src/outline/outline.js
+          unzip -t dist/typora-latex.typora-extension
+      - uses: softprops/action-gh-release@v3
         with:
-          files: ./legacy/latex-theme/*.zip
+          files: dist/typora-latex.typora-extension
+          fail_on_unmatched_files: true
+          body: |
+            ## Typora 2 Beta
+
+            下载 [typora-latex.typora-extension](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/typora-latex.typora-extension)，在「设置 → 扩展」从本地文件安装并启用，再到「设置 → 视图」选择 LaTeX。
+
+            扩展内含论文主题和只读编号大纲。
+
+            [模板与示例](https://github.com/${{ github.repository }}/tree/${{ github.ref_name }}/resources)
+
+            ## Typora 1.x
+
+            请按操作系统下载[主题 v0.3.3](https://github.com/Keldos-Li/typora-latex-theme/releases/tag/v0.3.3) 的安装包，解压后按包内 README 安装。v0.3.3 是主题版本号。
+
+            [macOS ZIP](https://github.com/Keldos-Li/typora-latex-theme/releases/download/v0.3.3/latex-theme-macos.zip) · [Windows ZIP](https://github.com/Keldos-Li/typora-latex-theme/releases/download/v0.3.3/latex-theme-windows.zip) · [Linux ZIP](https://github.com/Keldos-Li/typora-latex-theme/releases/download/v0.3.3/latex-theme-linux.zip)
