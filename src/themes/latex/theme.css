@@ -35,7 +35,18 @@
   font-family: "SF Mono", var(--font-mono);
 }
 
-/* 连续纸面及其缩放只用于编辑器预览。 */
+/* 编辑器与 HTML 共用「适应窗口」的宽度上限。A4 纸宽和缩放独立计算。 */
+:root {
+  --latex-fit-width: 1060px;
+}
+
+@media screen and (min-width: 1800px) {
+  :root {
+    --latex-fit-width: 1236px;
+  }
+}
+
+/* 编辑器中的连续纸面与预览缩放。 */
 @media screen {
   .wb-editor-scroll:has(> .wb-editor-page:not(.ty-source-mode)) {
     overflow-x: auto;
@@ -69,6 +80,39 @@
 
   .ty-document .ty-table-drop-indicator {
     zoom: calc(1 / var(--paper-scale, 1));
+  }
+}
+
+/* HTML 沿用「纸面大小」。纸面缩放只用于编辑器，网页缩放交给浏览器。 */
+@media screen {
+  body.typora-export--styled .typora-export-content {
+    width: var(--theme-preview-width, min(100%, var(--theme-paper-width)));
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: var(--theme-preview-padding, 1.8cm var(--theme-paper-margin-x) 1.6cm);
+    background: var(--color-bg);
+    box-shadow: var(--theme-preview-shadow, 0 0 24px 12px var(--theme-paper-shadow));
+  }
+
+  /* Typora 导出的目录固定在左侧，纸面在剩余空间居中。 */
+  body.typora-export--with-sidebar {
+    padding-left: 260px;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  body.typora-export--with-sidebar {
+    padding-left: 0;
+  }
+
+  .typora-export-sidebar {
+    position: static;
+    width: auto;
+    border-right: none;
+  }
+
+  body.typora-export--styled .typora-export-content {
+    padding: 32px 6%;
   }
 }
 

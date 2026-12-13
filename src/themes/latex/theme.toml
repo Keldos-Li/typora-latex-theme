@@ -221,7 +221,7 @@ label = "A4 纸张"
 label = "适应窗口"
 
 [variants.paper-preview.choices.fit.vars]
-preview-width = "100%"
+preview-width = "min(100%, var(--latex-fit-width))"
 preview-shadow = "none"
 # 标题折叠箭头和 H 提示占正文左侧 43px，再留 9px 空隙。
 preview-padding = "32px clamp(52px, 7%, 76px)"
