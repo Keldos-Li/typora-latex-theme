@@ -176,6 +176,42 @@
   }
 }
 
+/* 脚注定义与导出后的参考文献列表，与正文方括号上标保持一致。 */
+:is(.ty-document, .typora-export-content) .md-def-footnote {
+  font-size: .95em;
+  margin-block: .4em;
+}
+
+:is(.typora-export-content, .wb-print-surface) {
+  .md-def-footnote {
+    display: flex;
+    align-items: baseline;
+
+    > .md-blockmeta { display: none; }
+
+    > .md-def-name {
+      flex: none;
+      margin-inline-end: .5em;
+      font-variant-numeric: tabular-nums;
+      &::before { content: "["; }
+      &::after { content: "]"; }
+    }
+  }
+
+  section.footnotes {
+    font-size: .95em;
+
+    > hr { display: none; }
+    li::marker { content: "[" counter(list-item) "] "; }
+  }
+}
+
+@media print {
+  :is(.typora-export-content, .wb-print-surface) :is(.md-def-footnote .md-reverse-footnote-area, section.footnotes a.reversefootnote) {
+    display: none;
+  }
+}
+
 /* Typora v2 的 Front Matter 控件自带浅色底，深色下跟随编辑器外观前景和纸面色。 */
 @media screen {
   :root[data-appearance="dark"] .ty-document .md-meta-block {
@@ -321,6 +357,35 @@
   padding: 0 .1em .025em;
   border-radius: 0;
   background: linear-gradient(transparent .225em, var(--color-highlight-bg, #fff3bf) .225em);
+}
+
+/* 下划线避开中文笔画，上下标不撑开行高；打印时恢复静态定位以避开 WebKit 排布问题。 */
+:is(.ty-document, .typora-export-content) {
+  u {
+    text-decoration-thickness: .06em;
+    text-underline-offset: .2em;
+    text-decoration-skip-ink: auto;
+  }
+
+  :is(sup, sub):not(.md-footnote) {
+    font-size: .75em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+
+  sup:not(.md-footnote) { top: -.45em; }
+  sub { bottom: -.2em; }
+
+  hr { margin-block: 1.8em; }
+}
+
+@media print {
+  :is(.typora-export-content, .wb-print-surface) {
+    a:not(.md-toc-inner) { text-decoration: none; }
+    sup:not(.md-footnote) { position: static; vertical-align: super; }
+    sub { position: static; vertical-align: sub; }
+  }
 }
 
 /* 行内代码与正文之间留出间距，有背景时再加左右内边距。 */
