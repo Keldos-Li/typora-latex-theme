@@ -176,9 +176,9 @@
   }
 }
 
-/* Typora v2 的 Front Matter 控件自带浅色底，深色下跟随编辑器前景和纸面色。 */
-@media screen and (prefers-color-scheme: dark) {
-  .ty-document .md-meta-block {
+/* Typora v2 的 Front Matter 控件自带浅色底，深色下跟随编辑器外观前景和纸面色。 */
+@media screen {
+  :root[data-appearance="dark"] .ty-document .md-meta-block {
     --meta-surface: color-mix(in srgb, var(--color-text) 10%, var(--color-bg));
     --meta-active: color-mix(in srgb, var(--color-text) 23%, var(--color-bg));
     --meta-secondary: color-mix(in srgb, var(--color-text) 78%, var(--color-bg));
@@ -852,11 +852,10 @@ body.wb-printing > #root {
   &::before { border: 0; }
   &::after {
     content: "";
-    border-inline-start: 1px solid #d4d4d4;
+    border-inline-start: 1px solid var(--theme-fold-guide, #d4d4d4);
     border-radius: 0;
     background: none;
     box-shadow: none;
-    @media (prefers-color-scheme: dark) { border-inline-start-color: #4a4a4a; }
   }
 }
 

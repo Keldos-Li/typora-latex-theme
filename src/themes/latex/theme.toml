@@ -99,6 +99,7 @@ bg = "#ffffff"
 text = "#333333"
 link = "#2E67D3"
 inline-code-shade = "#00000010"
+fold-guide = "#d4d4d4"
 
 [vars.dark]
 paper-shadow = "#101010"
@@ -107,6 +108,7 @@ bg = "#1e1e1e"
 text = "#dddddd"
 link = "#8bb1f9"
 inline-code-shade = "#ffffff18"
+fold-guide = "#4a4a4a"
 
 [elements.headings]
 weight = 700
