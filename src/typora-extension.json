@@ -8,7 +8,7 @@
   "contributes": {
     "themes": ["themes/latex"],
     "detailViews": [
-      { "id": "outline", "title": "编号大纲", "icon": "hash", "entry": "outline/outline.html" }
+      { "id": "outline", "title": "编号大纲", "icon": "hash", "sfSymbol": "list.number", "entry": "outline/outline.html" }
     ]
   }
 }
