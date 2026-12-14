@@ -486,6 +486,12 @@
   }
 }
 
+@media screen {
+  .typora-export-content :is(.md-math-block, .math-display) {
+    overflow-x: auto;
+  }
+}
+
 /* Typora v2 按 16px 排图。下方的 .85 是图中文字相对正文的比例，调整时请同步修改打印规则。 */
 .ty-document .md-diagram:not(.md-diagram--fullscreen) [data-diagram-language="mermaid"] > .md-diagram-panel-preview {
   min-width: 0;
@@ -544,6 +550,22 @@ body.wb-printing > #root {
 @media print {
   /* 如需每章另起一页，可取消下一行的注释。 */
   /* .typora-export-content .md-h2 { break-before: page; } */
+  :is(.typora-export-content, .wb-print-surface) .md-heading {
+    break-after: avoid-page;
+  }
+
+  :is(.typora-export-content, .wb-print-surface) img {
+    break-inside: avoid-page;
+  }
+
+  :is(.typora-export-content, .wb-print-surface) .md-table {
+    break-before: avoid-page;
+  }
+
+  :is(.typora-export-content, .wb-print-surface) .md-html-block:has(+ .md-table) {
+    break-after: avoid-page;
+  }
+
   body.typora-export--styled .typora-export-content {
     width: auto;
     max-width: none;
@@ -1025,7 +1047,8 @@ body.wb-printing > #root {
 }
 
 :is(.ty-document, .typora-export-content) .md-table-grid th {
-  padding-block: 0;
+  padding-block: 3px;
+  font-weight: var(--ty-heading-weight, 700);
   font-family: var(--ty-user-body-font, var(--latex-quotes, "LaTeX CJK Quotes"), var(--theme-table-header-font));
 }
 
@@ -1060,6 +1083,21 @@ body.wb-printing > #root {
 
   :is(.typora-export-content, .wb-print-surface) :is(.md-table-grid tr, table[role="presentation"]) {
     break-inside: avoid;
+  }
+}
+
+/* 隐藏一级标题文字而不移除外层元素，保留多 H1 文档中的计数器重置。 */
+:is(.ty-document, .typora-export-content) .md-toc-content {
+  > .md-toc-h1 {
+    margin-block: 0;
+    padding-block: 0;
+    min-height: 0;
+    > .md-toc-inner { display: var(--theme-toc-show-title, none); }
+  }
+  > .md-toc-h2 { font-weight: var(--ty-heading-weight, 700); }
+  .md-toc-inner {
+    color: inherit;
+    text-decoration: none;
   }
 }
 
