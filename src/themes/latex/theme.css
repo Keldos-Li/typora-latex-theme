@@ -116,6 +116,46 @@
   }
 }
 
+/* 文献格式由 CSL 决定。模板用 <sup> 指定上标，普通作者年份引用保持原位。 */
+:is(.ty-document, .typora-export-content) sup:has(> .md-citation--resolved:not(.md-expand)) {
+  font-size: .7em;
+  line-height: 0;
+  top: -.55em;
+
+  > .md-citation--resolved:not(:hover) { color: inherit; }
+}
+
+/* Typora v2 在导出时自动追加不编号的文献标题和 CSL 条目。 */
+.typora-export-content {
+  /* 文献库和 CSL 配置仍可在编辑器中修改，导出的论文从正文开始。 */
+  &:has(> #refs.csl-bib-body) > .md-meta-block:first-child { display: none; }
+
+  #bibliography.unnumbered {
+    margin-block: var(--theme-section-space-before) var(--theme-section-space-after);
+    font-size: var(--ty-h2-size, 1.5em);
+    text-align: center;
+    break-after: avoid;
+  }
+
+  #refs.csl-bib-body {
+    font-size: .9em;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  #refs .csl-entry {
+    margin-block: .35em;
+    break-inside: avoid;
+  }
+
+  /* 顺序编码制的编号独占一列，换行后与第一行文字对齐。 */
+  #refs .csl-entry:has(> .csl-left-margin + .csl-right-inline) {
+    display: grid;
+    grid-template-columns: 2.4em minmax(0, 1fr);
+    text-indent: 0;
+  }
+}
+
 /* 两种 Markdown 脚注沿用 Typora v2 的编号。括号只包住编号，避开提示和源码。 */
 :is(.ty-document, .typora-export-content) sup.md-footnote[role="doc-noteref"]:not(.md-expand) {
   background: none;
@@ -595,6 +635,7 @@ body.wb-printing > #root {
 /* 中文候选字体只在对应标题内生效。Windows 由华文字体响应标题字重。
    视图中指定的字体优先，自动时恢复 TOML 字体和各级中文字体。 */
 .latex-paper-title h1,
+.typora-export-content #bibliography.unnumbered,
 :is(.ty-document, .typora-export-content) :is(.md-h1, .md-h2, .md-h3) {
   --latex-heading-cjk: "LaTeX Heading Hei", "STHeitiBold", "FZDocHei", "华文黑体", "SimHei", "Noto Sans CJK SC", "Source Han Sans SC";
   font-family: var(--ty-user-body-font, var(--latex-quotes, "LaTeX CJK Quotes"), var(--ty-heading-font), var(--latex-heading-cjk), sans-serif);
