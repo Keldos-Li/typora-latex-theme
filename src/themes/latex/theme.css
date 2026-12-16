@@ -499,12 +499,6 @@
   }
 }
 
-@media screen {
-  .typora-export-content :is(.md-math-block, .math-display) {
-    overflow-x: auto;
-  }
-}
-
 /* Typora v2 按 16px 排图。下方的 .85 是图中文字相对正文的比例，调整时请同步修改打印规则。 */
 .ty-document .md-diagram:not(.md-diagram--fullscreen) [data-diagram-language="mermaid"] > .md-diagram-panel-preview {
   min-width: 0;
@@ -1053,7 +1047,7 @@ body.wb-printing > #root {
 }
 
 :is(.ty-document, .typora-export-content) .md-table-grid th {
-  padding-block: 0;
+  padding-block: calc(.4 * var(--theme-ctex-body-ex)) calc(.6 * var(--theme-ctex-body-ex));
   font-family: var(--ty-user-body-font, var(--latex-quotes, "LaTeX CJK Quotes"), var(--theme-table-header-font));
 }
 
