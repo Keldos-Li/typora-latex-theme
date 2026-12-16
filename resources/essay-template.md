@@ -1,3 +1,10 @@
+---
+bibliography: references.bib
+csl: china-national-standard-gb-t-7714-2015-numeric
+lang: zh-CN
+reference-section-title: 参考文献
+---
+
 <div class="cover" style="break-after:page;font-family:方正公文仿宋;width:100%;height:100%;border:none;margin: 0 auto;text-align:center;">
     <div style="width:50%;margin: 0 auto;height:0;padding-bottom:6%;">
         </br>
@@ -82,13 +89,13 @@
 
 ## 什么是计算机操作系统
 
-　　操作系统（Operating System，OS）是一组相互关联的系统软件程序，用以主管并控制计算机操作、运用和运行硬件、软件资源和提供公共服务，最终来组织用户交互，更是也是计算机系统的核心支撑。操作系统需要处理如管理与配置内存、决定系统资源供需的优先次序、控制输入与输出设备、操作网络与管理文件系统等基本事务，以帮助用户使用计算机。操作系统也提供一个让用户与系统交互的操作界面，有些操作系统集成了图形用户界面，而有些仅使用命令行界面。^[1]^
+　　操作系统（Operating System，OS）是一组相互关联的系统软件程序，用以主管并控制计算机操作、运用和运行硬件、软件资源和提供公共服务，最终来组织用户交互，更是也是计算机系统的核心支撑。操作系统需要处理如管理与配置内存、决定系统资源供需的优先次序、控制输入与输出设备、操作网络与管理文件系统等基本事务，以帮助用户使用计算机。操作系统也提供一个让用户与系统交互的操作界面，有些操作系统集成了图形用户界面，而有些仅使用命令行界面<sup>[@wikiOS]</sup>。
 
 ## 操作系统的功能、结构和分类
 
 ### 操作系统的功能
 
-　　简单地说，操作系统管理并分配资源、调度和运行程序，位于底层硬件与用户之间，帮助用户和机器进行交互，架起了一座沟通用户与机器的桥梁：用户在操作系统的用户界面中输入命令；而操作系统则对命令进行解释，驱动硬件设备，以实现用户的要求。^[2]^ 一个符合现代标准个人电脑的操作系统一般应该提供以下的功能：
+　　简单地说，操作系统管理并分配资源、调度和运行程序，位于底层硬件与用户之间，帮助用户和机器进行交互，架起了一座沟通用户与机器的桥梁：用户在操作系统的用户界面中输入命令；而操作系统则对命令进行解释，驱动硬件设备，以实现用户的要求<sup>[@tian2020]</sup>。 一个符合现代标准个人电脑的操作系统一般应该提供以下的功能<sup>[@song2018; @su2012; @yan2012]</sup>：
 
 #### 进程管理（处理器管理）
 
@@ -163,12 +170,12 @@ for i in range(10):
 
 ####  设备管理（驱动程序）
 
-　　计算机操作系统中配置多种不同的硬件设备，且不同类型设备的规格、性能间存在明显差异。而对设备管理功能的配置，可以加强硬件设备的管理力度，提高设备实际利用率。[2] 这项系统功能具体包括：
+　　计算机操作系统中配置多种不同的硬件设备，且不同类型设备的规格、性能间存在明显差异。而对设备管理功能的配置，可以加强硬件设备的管理力度，提高设备实际利用率<sup>[@tian2020]</sup>。 这项系统功能具体包括：
 　　……
 
 #### 文件管理
 
-　　计算机操作系统中的各类程序任务、所分布软件资源、实时产生数据均以文件形式进行外存。而文件管理功能的使用目的在于，对系统所存储文件进行空间分配、目录管理，根据用户提出请求来下达相应的操作命令。[2]
+　　计算机操作系统中的各类程序任务、所分布软件资源、实时产生数据均以文件形式进行外存。而文件管理功能的使用目的在于，对系统所存储文件进行空间分配、目录管理，根据用户提出请求来下达相应的操作命令<sup>[@tian2020]</sup>。
 　　此功能分为文件存储空间的管理、目录管理、文件的读写管理和保护：
 　　……
 
@@ -178,7 +185,7 @@ for i in range(10):
 
 ## 操作系统的发展
 
-　　经过漫长的发展，操作系统逐渐成为今天我们熟悉的样子。从古至今，是一位位伟大的科学家和优秀的程序员共同努力才为我们带来了当今如此惊艳的伟大软件。
+　　经过漫长的发展，操作系统逐渐成为今天我们熟悉的样子。从古至今，是一位位伟大的科学家和优秀的程序员共同努力才为我们带来了当今如此惊艳的伟大软件<sup>[@milo2010; @wikiHistoryCN; @wikiHistoryEN]</sup>。
 
 　　……
 
@@ -212,7 +219,7 @@ for i in range(10):
 | 全球 | 72.48   | 26.91 | 0.02    | 0.59 |
 | 中国 | 80.54   | 18.38 | 0.03    | 1.05 |
 
-　　**表 1**展示了由互联网机构StatcCounter网站提供的数据截止2020年12月移动端全球与中国各移动操作系统市场份额占比。随着中国国产手机品牌的不断壮大，安卓系统的手机市场份额也在不断扩大。
+　　**表 1**展示了由互联网机构StatcCounter网站提供的数据截止2020年12月移动端全球与中国各移动操作系统市场份额占比<sup>[@mobileWorld; @mobileChina]</sup>。随着中国国产手机品牌的不断壮大，安卓系统的手机市场份额也在不断扩大。
 
 ## 当前主流操作系统简介
 
@@ -227,7 +234,7 @@ for i in range(10):
 	</tbody>
 </table>
 
-　　根据互联网机构StatcCounter网站提供的数据，截止2020年12月20日，全球与中国各桌面级操作系统市场份额占比分别如**图 8**、**图 9**所示，具体数据见**表 2**。
+　　根据互联网机构StatcCounter网站提供的数据，截止2020年12月20日，全球与中国各桌面级操作系统市场份额占比分别如**图 8**、**图 9**所示，具体数据见**表 2**<sup>[@desktopWorld; @desktopChina]</sup>。
 
 <p align="center"><strong>表 2  全球/中国桌面操作系统市场份额占比（%）</strong></p>
 
@@ -242,7 +249,7 @@ for i in range(10):
 
 ### Microsoft Windows
 
-　　Microsoft Windows是微软公司以图形用户界面为主推出的一系列专有商业软件操作系统。……
+　　Microsoft Windows是微软公司以图形用户界面为主推出的一系列专有商业软件操作系统<sup>[@wikiWindows; @han2017]</sup>。……
 
 ### macOS
 
@@ -254,22 +261,3 @@ for i in range(10):
 ## 结语
 
 　　 综上所述，计算机操作系统一步一步走到今天，已经和人们的生活紧密相连。计算机是一个高速发展的行业，它无时不刻不在更新着，而正是因为系统功能的不断进步，我们的生活也越来越方便快捷。“Windows”“iOS”“安卓”已经是妇孺皆知的概念，我们无法想象失去了操作系统的生活。感谢那么多科学家、工程师、开发者为我们带来了那么多优秀美丽的操作系统，也相信在未来的发展下，计算机系统也会在不断优化完善的路上越走越远。
-
-
-
-**参考文献:**
-
-［1］  维基百科编者.操作系统[G/OL].维基百科,2020(2020-11-24) [2021-01-09]. https://zh.wikipedia.org/w/index.php?title=操作系统&oldid=62920825.
-［2］  计算机操作系统及发展探讨.田舜文[J].数码设计  （下）2020,9(6):3.
-［3］  计算机操作系统功能与其相关分类.宋辰辉[J].电脑迷,2018(7):15.
-［4］  苏志明.计算机操作系统的功能、发展及分类[J].企业技术开发,2012,31(32):77-78.
-［5］  严静茹.浅谈计算机操作系统及其发展[J].计算机光盘软件与应用,2012(10):80+82.
-［6］  Milo. History of Operating Systems [Z/OL]. (2010-10-03) [2021-01-09]. http://www.osdata.com/kind/history.Htm
-［7］  维基百科编者.操作系统历史[G/OL].维基百科,2020(2020-02-29) [2021-01-09]. https://zh.wikipedia.org/w/index.php?title=操作系统历史&oldid=58390753.
-［8］  Wikipedia contributors. History of operating systems [G/OL]. Wikipedia, 2020(2020-12-21)[2021-01-10]. http://en.wikipedia.org/w/index.php?title=History_of_operating_systems&oldid=995571854
-［9］  Statcounter. Mobile Operating System Market Share Worldwide [DS/OL]. (2020-12-20) [2021-01-09]. https://gs.statcounter.com/os-market-share/mobile/worldwide/
-［10］ Statcounter. Mobile Operating System Market Share China [DS/OL]. (2020-12-20) [2021-01-09]. https://gs.statcounter.com/os-market-share/mobile/china/
-［11］ Statcounter. Desktop Operating System Market Share Worldwide [DS/OL]. (2020-12-20) [2021-01-09]. https://gs.statcounter.com/os-market-share/desktop/world-wide/
-［12］ Statcounter. Desktop Operating System Market Share China [DS/OL]. (2020-12-20) [2021-01-09]. https://gs.statcounter.com/os-market-share/desktop/china/
-［13］ 维基百科编者.Microsoft Windows[G/OL].维基百科, 2021(2021-01-02)[2021-01-10]. https://zh.wikipedia.org/w/index.php?title=Microsoft_Windows&oldid=63546256.
-［14］ 韩兵,李海坤.浅谈Windows操作系统[J].数码世界,2017(06):66-67.
