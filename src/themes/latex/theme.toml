@@ -90,8 +90,6 @@ text-align = "left"
 heading = "$text"
 muted = "$text"
 quote-rule = "hsl(0, 0%, 70%)"
-# 目录 [TOC] 中是否显示一级标题。填 "block" 可显示。
-toc-show-title = "none"
 
 [vars.light]
 paper-shadow = "#cccccc"
@@ -99,9 +97,7 @@ paper-shadow = "#cccccc"
 footnote-hover = "#00000018"
 bg = "#ffffff"
 text = "#333333"
-accent = "#2E67D3"
 link = "#2E67D3"
-selection = "#c9dafb"
 hr = "#dddddd"
 inline-code-shade = "#00000010"
 fold-guide = "#d4d4d4"
@@ -111,9 +107,7 @@ paper-shadow = "#101010"
 footnote-hover = "#ffffff24"
 bg = "#1e1e1e"
 text = "#dddddd"
-accent = "#8bb1f9"
 link = "#8bb1f9"
-selection = "#9ab1cf66"
 hr = "#888888"
 inline-code-shade = "#ffffff18"
 fold-guide = "#4a4a4a"
@@ -196,10 +190,6 @@ underline = "hover"
 color = "$hr"
 thickness = "1px"
 
-[syntax]
-light = "github-light"
-dark = "github-dark"
-
 [chrome.light]
 window-bg = "#f4f4f4"
 page-bg = "#f4f4f4"
@@ -272,6 +262,24 @@ label = "两端对齐"
 
 [variants.paragraph-align.choices.justify.vars]
 text-align = "justify"
+
+[variants.toc-title]
+label = "文内目录中的一级标题"
+default = "hide"
+
+[variants.toc-title.choices.hide]
+label = "隐藏"
+
+[variants.toc-title.choices.hide.vars]
+toc-show-title = "none"
+toc-depth-offset = "1"
+
+[variants.toc-title.choices.show]
+label = "显示"
+
+[variants.toc-title.choices.show.vars]
+toc-show-title = "block"
+toc-depth-offset = "0"
 
 # 此处只控制正文和文内目录的显示编号，不写入 Markdown，也不影响右侧编号大纲。
 [variants.heading-numbering]

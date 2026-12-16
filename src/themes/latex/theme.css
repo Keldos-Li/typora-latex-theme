@@ -137,19 +137,20 @@
     break-after: avoid;
   }
 
-  #refs.csl-bib-body {
+  #refs.csl-bib-body, .md-def-footnote {
     font-size: .9em;
     line-height: 1.5;
     overflow-wrap: anywhere;
   }
 
-  #refs .csl-entry {
+  #refs .csl-entry, .md-def-footnote {
     margin-block: .35em;
     break-inside: avoid;
   }
 
   /* 顺序编码制的编号独占一列，换行后与第一行文字对齐。 */
-  #refs .csl-entry:has(> .csl-left-margin + .csl-right-inline) {
+  #refs .csl-entry:has(> .csl-left-margin + .csl-right-inline),
+  .md-def-footnote {
     display: grid;
     grid-template-columns: 2.4em minmax(0, 1fr);
     text-indent: 0;
@@ -216,39 +217,19 @@
   }
 }
 
-/* 脚注定义与导出后的参考文献列表，与正文方括号上标保持一致。 */
-:is(.ty-document, .typora-export-content) .md-def-footnote {
-  font-size: .95em;
-  margin-block: .4em;
+/* 脚注定义与 CSL 列表共用字号、行距和编号列宽，编辑时保留原始标记。 */
+.ty-document .md-def-footnote {
+  font-size: .9em;
+  line-height: 1.5;
+  margin-block: .35em;
 }
 
-:is(.typora-export-content, .wb-print-surface) {
-  .md-def-footnote {
-    display: flex;
-    align-items: baseline;
-
-    > .md-blockmeta { display: none; }
-
-    > .md-def-name {
-      flex: none;
-      margin-inline-end: .5em;
-      font-variant-numeric: tabular-nums;
-      &::before { content: "["; }
-      &::after { content: "]"; }
-    }
-  }
-
-  section.footnotes {
-    font-size: .95em;
-
-    > hr { display: none; }
-    li::marker { content: "[" counter(list-item) "] "; }
-  }
-}
-
-@media print {
-  :is(.typora-export-content, .wb-print-surface) :is(.md-def-footnote .md-reverse-footnote-area, section.footnotes a.reversefootnote) {
-    display: none;
+.typora-export-content .md-def-footnote {
+  > .md-blockmeta { display: none; }
+  > .md-def-name {
+    font-variant-numeric: tabular-nums;
+    &::before { content: "["; }
+    &::after { content: "]"; }
   }
 }
 
@@ -399,7 +380,7 @@
   background: linear-gradient(transparent .225em, var(--color-highlight-bg, #fff3bf) .225em);
 }
 
-/* 下划线避开中文笔画，上下标不撑开行高；打印时恢复静态定位以避开 WebKit 排布问题。 */
+/* 下划线避开中文笔画，上下标不撑开行高。 */
 :is(.ty-document, .typora-export-content) {
   u {
     text-decoration-thickness: .06em;
@@ -407,15 +388,9 @@
     text-decoration-skip-ink: auto;
   }
 
-  :is(sup, sub):not(.md-footnote) {
-    font-size: .75em;
+  :is(sup, sub):not(.md-footnote):not(:has(.md-citation--resolved)) {
     line-height: 0;
-    position: relative;
-    vertical-align: baseline;
   }
-
-  sup:not(.md-footnote) { top: -.45em; }
-  sub { bottom: -.2em; }
 
   hr { margin-block: 1.8em; }
 }
@@ -423,8 +398,6 @@
 @media print {
   :is(.typora-export-content, .wb-print-surface) {
     a:not(.md-toc-inner) { text-decoration: none; }
-    sup:not(.md-footnote) { position: static; vertical-align: super; }
-    sub { position: static; vertical-align: sub; }
   }
 }
 
@@ -596,14 +569,6 @@ body.wb-printing > #root {
 
   :is(.typora-export-content, .wb-print-surface) img {
     break-inside: avoid-page;
-  }
-
-  :is(.typora-export-content, .wb-print-surface) .md-table {
-    break-before: avoid-page;
-  }
-
-  :is(.typora-export-content, .wb-print-surface) .md-html-block:has(+ .md-table) {
-    break-after: avoid-page;
   }
 
   body.typora-export--styled .typora-export-content {
@@ -1088,8 +1053,7 @@ body.wb-printing > #root {
 }
 
 :is(.ty-document, .typora-export-content) .md-table-grid th {
-  padding-block: 3px;
-  font-weight: var(--ty-heading-weight, 700);
+  padding-block: 0;
   font-family: var(--ty-user-body-font, var(--latex-quotes, "LaTeX CJK Quotes"), var(--theme-table-header-font));
 }
 
@@ -1129,6 +1093,10 @@ body.wb-printing > #root {
 
 /* 隐藏一级标题文字而不移除外层元素，保留多 H1 文档中的计数器重置。 */
 :is(.ty-document, .typora-export-content) .md-toc-content {
+  /* 无一级标题的目录已经从零缩进开始。 */
+  &:has(> .md-toc-h1.md-toc-root) > .md-toc-item {
+    padding-inline-start: max(0px, calc((var(--md-toc-depth, 0) - var(--theme-toc-depth-offset, 1)) * 1.2em));
+  }
   > .md-toc-h1 {
     margin-block: 0;
     padding-block: 0;
@@ -1161,6 +1129,13 @@ body.wb-printing > #root {
   padding-block: 0;
 
   & + .md-table { margin-block-start: .25em; }
+
+  @media print {
+    &:has(+ .md-table) { break-after: avoid-page; }
+    :is(.md-p:has(img), .md-html-block:has(img), .md-fences:has(svg)) + & {
+      break-before: avoid-page;
+    }
+  }
 }
 
 /* 导出器为所有 p 指定正文对齐方式；给 HTML 显式设置的居中段落单独排版。 */

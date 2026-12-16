@@ -7,76 +7,20 @@ const view = window.typora.view;
 const list = document.getElementById("headings");
 const empty = document.getElementById("empty");
 
-function stripInlineMarkdown(text) {
-  const tokens = [];
-  const stash = value => `\u0000${tokens.push(value) - 1}\u0000`;
-
-  // Protect inline code spans before unescaping or stripping emphasis/links.
-  let out = "";
-  for (let i = 0; i < text.length; ) {
-    if (text[i] === "`") {
-      let ticks = 0;
-      while (text[i + ticks] === "`") ticks++;
-      let j = i + ticks;
-      let found = -1;
-      while (j < text.length) {
-        if (text[j] === "`") {
-          let run = 0;
-          while (text[j + run] === "`") run++;
-          if (run === ticks) {
-            found = j;
-            break;
-          }
-          j += run;
-        } else {
-          j++;
-        }
-      }
-      if (found !== -1) {
-        out += stash(text.slice(i + ticks, found).trim());
-        i = found + ticks;
-        continue;
-      }
-      out += text.slice(i, i + ticks);
-      i += ticks;
-      continue;
-    }
-    out += text[i++];
-  }
-
-  out = out
-    .replace(/\\([\\`*_{}[\]()#+\-.!~<>|])/g, (_, ch) => stash(ch))
-    .replace(/!\[([^\]\r\n]*)\]\([^)\r\n]*\)/g, "$1")
-    .replace(/!\[([^\]\r\n]*)\]\[[^\]\r\n]*\]/g, "$1")
-    .replace(/\[([^\]\r\n]*)\]\([^)\r\n]*\)/g, "$1")
-    .replace(/\[([^\]\r\n]*)\]\[[^\]\r\n]*\]/g, "$1")
-    .replace(/<((?:https?:\/\/|mailto:)[^>\s]+)>/gi, "$1")
-    .replace(/<\/?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?>/g, "")
-    .replace(/\*\*([^*\r\n]+)\*\*/g, "$1")
-    .replace(/__([^_\r\n]+)__/g, "$1")
-    .replace(/~~([^~\r\n]+)~~/g, "$1")
-    .replace(/==([^=\r\n]+)==/g, "$1")
-    .replace(/\*([^*\r\n]+)\*/g, "$1")
-    .replace(/(?<![\p{L}\p{N}_])_([^_\r\n]+)_(?![\p{L}\p{N}_])/gu, "$1")
-    .replace(/\u0000(\d+)\u0000/g, (_, index) => tokens[Number(index)] ?? "");
-
-  return out.replace(/\s+/g, " ").trim();
-}
-
 function headingTitle(source) {
-  const text = (source ?? "").trim();
-  const raw = /^#{1,6}(?:\s|$)/.test(text)
-    ? text.replace(/^#{1,6}(?=\s|$)/, "").replace(/\s+#+$/, "")
-    : text.replace(/\r?\n(?:=+|-+)\s*$/, "");
-  return stripInlineMarkdown(raw);
+  const text = source.trim();
+  if (/^#{1,6}(?:\s|$)/.test(text)) {
+    return text.replace(/^#{1,6}(?=\s|$)/, "").replace(/\s+#+$/, "").trim();
+  }
+  return text.replace(/\r?\n(?:=+|-+)\s*$/, "").trim();
 }
 
 function numberedHeadings(blocks) {
   const counters = [0, 0, 0, 0, 0];
   const headings = [];
   for (const block of blocks) {
-    if (block.type !== "heading" || (block.depth ?? 0) !== 0) continue;
-    const level = Number(block.attrs?.level ?? block.level);
+    if (block.type !== "heading" || block.depth !== 0) continue;
+    const level = Number(block.attrs?.level);
     if (!Number.isInteger(level) || level < 1 || level > 6) continue;
     counters.fill(0, level - 1);
     let number = "";
@@ -84,15 +28,7 @@ function numberedHeadings(blocks) {
       counters[level - 2]++;
       number = counters.slice(0, level - 1).join(".");
     }
-    const title = headingTitle(block.text) || "无标题";
-    let displayNumber = number;
-    if (number) {
-      const escaped = number.replaceAll(".", "\\.");
-      if (new RegExp(`^${escaped}\\.?(?:\\s+|$)`).test(title)) {
-        displayNumber = "";
-      }
-    }
-    headings.push({ id: block.id, level, number: displayNumber, title });
+    headings.push({ id: block.id, level, number, title: headingTitle(block.text) || "无标题" });
   }
   return headings;
 }
@@ -103,8 +39,7 @@ view.onDocument(({ blocks, switched }) => {
   // 正文编辑不会改变大纲时，保留列表和键盘焦点。
   if (!switched && headings.length === previousHeadings?.length &&
       headings.every((h, i) => h.id === previousHeadings[i].id &&
-        h.level === previousHeadings[i].level && h.number === previousHeadings[i].number &&
-        h.title === previousHeadings[i].title)) return;
+        h.level === previousHeadings[i].level && h.title === previousHeadings[i].title)) return;
 
   const focusedId = document.activeElement?.dataset.blockId;
   const fragment = document.createDocumentFragment();
