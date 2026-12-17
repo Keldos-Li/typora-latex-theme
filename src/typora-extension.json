@@ -1,0 +1,16 @@
+{
+  "id": "typora-latex.theme",
+  "name": "Typora LaTeX Theme",
+  "version": "0.1.0",
+  "description": "适用于中文论文写作的 LaTeX 风格主题，编号大纲需要只读访问当前文档，以提取标题、生成章节编号并支持点击跳转。 This LaTeX theme for Chinese papers uses read-only access to the current document to build a numbered outline.",
+  "author": "Keldos-Li",
+  "tags": ["Theme"],
+  "keywords": ["latex", "paper", "academic", "chinese", "serif", "math"],
+  "permissions": { "document": "read" },
+  "contributes": {
+    "themes": ["themes/latex"],
+    "detailViews": [
+      { "id": "outline", "title": "编号大纲", "icon": "hash", "sfSymbol": "list.number", "entry": "outline/outline.html" }
+    ]
+  }
+}

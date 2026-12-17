@@ -1,0 +1,357 @@
+#:schema https://docs.typora.io/schema/theme-1.json
+# Typora v2 的「设置 → 视图」优先。修改字体、字号或行距后若未生效，请将对应选项恢复为「自动」。
+name = "LaTeX"
+author = "Keldos-Li"
+description = "适用于 Typora 的 LaTeX 中文样式主题"
+color-scheme = "auto"
+css = "theme.css"
+
+# 主题内的 "Latin Modern Roman" 对应随包提供的 Paper Roman。更换西文字体时，修改下方 [vars] 中的字体顺序即可。
+[[fonts]]
+family = "Latin Modern Roman"
+src = "fonts/paper-roman-regular.woff2"
+weight = 400
+style = "normal"
+
+[[fonts]]
+family = "Latin Modern Roman"
+src = "fonts/paper-roman-italic.woff2"
+weight = 400
+style = "italic"
+
+[[fonts]]
+family = "Latin Modern Roman"
+src = "fonts/paper-roman-bold.woff2"
+weight = 700
+style = "normal"
+
+[[fonts]]
+family = "Latin Modern Roman"
+src = "fonts/paper-roman-bolditalic.woff2"
+weight = 700
+style = "italic"
+
+# 代码使用 Latin Modern Mono 10 的原始字宽和基线。
+[[fonts]]
+family = "Latin Modern Mono"
+src = "fonts/paper-mono-regular.woff2"
+weight = 400
+style = "normal"
+
+[[fonts]]
+family = "Latin Modern Mono"
+src = "fonts/paper-mono-italic.woff2"
+weight = 400
+style = "italic"
+
+[vars]
+# 字体从左到右按字形回退。西文放在中文前面，避免中文字体同时接管英文和数字。
+# 例如，正文改用 Times New Roman 和宋体，可写成 '"Times New Roman", "SimSun", serif'。
+# 只想换中文字体时，把它插在 var(...) 前面，保留各平台的备用字体。
+body-font = '"Latin Modern Roman", "Latin Modern Roman 10", Times, var(--latex-body-cjk, "Family Song", "家族宋", "Songti SC", "宋体-简", "华文宋体", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC"), serif'
+# 代码中的中文默认沿用界面字体。要单独指定，可在 var(--latex-ui) 前加入中文字体名。
+mono-font = '"Latin Modern Mono", "Latin Modern Mono 10", "Consolas", "Courier New", var(--latex-ui), monospace'
+
+# 以下三项分别用于一至三级、四级、五至六级标题。
+# 可在 Times 后追加中文字体名。未指定时，theme.css 按平台选用黑体、楷体和仿宋。
+heading-font = '"Latin Modern Roman", "Latin Modern Roman 10", Times'
+kai-heading-font = '"Latin Modern Roman", "Latin Modern Roman 10", Times'
+fangsong-heading-font = '"Latin Modern Roman", "Latin Modern Roman 10", Times'
+table-header-font = '"Latin Modern Roman", "Latin Modern Roman 10", Times, var(--latex-table-header, "STHeitiBold", "FZDocHei", "华文黑体", "SimHei", "Noto Sans CJK SC", "Source Han Sans SC"), sans-serif'
+quote-font = '"Latin Modern Roman", "Latin Modern Roman 10", Times, "Times New Roman", var(--latex-quote, "华文仿宋", "STFangsong", "FZDocFangSong", "FangSong", "Songti SC", "Noto Serif CJK SC"), serif'
+
+# 五号为 10.5pt，小四为 12pt。使用 em 的标题和引文随正文缩放。
+# 例如，正文为 12pt 时，二级标题的 1.5em 相当于 18pt。要固定字号，可直接填 "18pt"。
+font-size = "10.5pt"
+line-height = 1.618
+
+# A4 预览的正文宽度为纸宽减去左右页边距，17 cm 约合 642.52 px。
+# 修改纸宽或页边距时，请同步调整 content-width。打印页边距单独在 theme.css 的 @page 中设置。
+paper-width = "21cm"
+paper-margin-x = "2cm"
+content-width = "642.52px"
+paragraph-spacing = "1em"
+# 一级题名和引文共用这个间距。
+block-gap = "14px"
+
+# 标题间距参照 ctexart，以 Latin Modern 的小写 x 高度估算 1ex。
+# 二级标题使用 section，三至六级共用 subsection 的段前间距。单独调整某一级可改对应的 margin。
+ctex-body-ex = "calc(.431 * var(--ty-font-size))"
+section-space-before = "calc(3.5 * var(--theme-ctex-body-ex))"
+section-space-after = "calc(2.3 * var(--theme-ctex-body-ex))"
+subsection-space-before = "calc(3.25 * var(--theme-ctex-body-ex))"
+subsection-space-after = "calc(1.5 * var(--theme-ctex-body-ex))"
+# 五、六级标题独占一行，单独设置段后间距。
+lower-heading-space-after = "$ctex-body-ex"
+# 独立公式的上下间距随正文缩放。改用 "10pt" 可固定间距。
+display-math-space = "calc(.95 * var(--ty-font-size))"
+quote-font-size = "1.05em"
+text-align = "left"
+heading = "$text"
+muted = "$text"
+quote-rule = "hsl(0, 0%, 70%)"
+
+[vars.light]
+paper-shadow = "#cccccc"
+# 脚注编号悬停底色，末两位为不透明度。
+footnote-hover = "#00000018"
+bg = "#ffffff"
+text = "#333333"
+link = "#2E67D3"
+hr = "#dddddd"
+inline-code-shade = "#00000010"
+fold-guide = "#d4d4d4"
+
+[vars.dark]
+paper-shadow = "#101010"
+footnote-hover = "#ffffff24"
+bg = "#1e1e1e"
+text = "#dddddd"
+link = "#8bb1f9"
+hr = "#888888"
+inline-code-shade = "#ffffff18"
+fold-guide = "#4a4a4a"
+
+[elements.headings]
+weight = 700
+align = "left"
+
+# margin 的两个值依次为标题前、后的间距。以 $ 开头的值引用 [vars] 中的同名设置。
+[elements.h1]
+margin = "$block-gap"
+size = "1.9em"
+align = "center"
+rule = "none"
+
+[elements.h2]
+margin = ["$section-space-before", "$section-space-after"]
+size = "1.5em"
+rule = "none"
+
+[elements.h3]
+margin = ["$subsection-space-before", "$subsection-space-after"]
+size = "1.25em"
+line-height = "1.25em"
+rule = "none"
+
+[elements.h4]
+margin = ["$subsection-space-before", "$subsection-space-after"]
+size = "1.15em"
+line-height = "1.15em"
+rule = "none"
+
+[elements.h5]
+margin = ["$subsection-space-before", "$lower-heading-space-after"]
+size = "1.10em"
+line-height = "1.10em"
+rule = "none"
+
+[elements.h6]
+margin = ["$subsection-space-before", "$lower-heading-space-after"]
+size = "1.05em"
+line-height = "1.10em"
+rule = "none"
+
+[elements.strong]
+# 正文加粗可用 700（Bold）或 900（Black）。字体缺少相应字重时，实际粗细可能相同。
+weight = 900
+
+[elements.blockquote]
+# 引文边框的颜色由 [vars] 中的 quote-rule 控制。隐藏边框时仍保留 indent 指定的缩进。
+style = "bar"
+bar-width = "4px"
+bar-color = "$quote-rule"
+color = "$text"
+bg = "transparent"
+italic = false
+indent = "2em"
+
+[elements.inline-code]
+bg = "transparent"
+radius = "2px"
+
+[elements.code-block]
+style = "flat"
+bg = "transparent"
+# 行内代码与代码块共用此字号。正文为五号（10.5pt）时，代码为 10pt。
+font-size = "calc(1em - .5pt)"
+
+[elements.table]
+style = "lines"
+border = "$text"
+header-bg = "transparent"
+stripe = "transparent"
+
+[elements.link]
+color = "$link"
+underline = "hover"
+
+[elements.hr]
+color = "$hr"
+thickness = "1px"
+
+[chrome.light]
+window-bg = "#f4f4f4"
+page-bg = "#f4f4f4"
+
+[chrome.dark]
+window-bg = "#181818"
+page-bg = "#181818"
+sidebar-bg = "#282828"
+
+# default 填 choices 下的选项名，例如 "hide"。已在视图中选过的值优先于主题默认值。
+[variants.quote-border]
+label = "引文边框"
+default = "show"
+
+[variants.quote-border.choices.show]
+label = "显示"
+
+[variants.quote-border.choices.hide]
+label = "隐藏"
+
+[variants.quote-border.choices.hide.elements.blockquote]
+style = "plain"
+
+[variants.inline-code]
+label = "行内代码风格"
+default = "default"
+
+[variants.inline-code.choices.default]
+label = "默认"
+
+[variants.inline-code.choices.background]
+label = "有背景"
+
+[variants.inline-code.choices.background.vars]
+inline-code-padding = ".25em"
+
+[variants.inline-code.choices.background.elements.inline-code]
+bg = "$inline-code-shade"
+
+[variants.code-border]
+label = "代码块风格"
+default = "default"
+
+[variants.code-border.choices.default]
+label = "默认"
+
+[variants.code-border.choices.lines]
+label = "上下横线"
+
+[variants.code-border.choices.lines.vars]
+code-border-width = "1px 0"
+code-padding = ".4em 0"
+
+[variants.code-border.choices.box]
+label = "方框"
+
+[variants.code-border.choices.box.vars]
+code-border-width = "1px"
+code-padding = ".4em .6em"
+
+[variants.paragraph-align]
+label = "正文对齐"
+default = "left"
+
+[variants.paragraph-align.choices.left]
+label = "左对齐"
+
+[variants.paragraph-align.choices.justify]
+label = "两端对齐"
+
+[variants.paragraph-align.choices.justify.vars]
+text-align = "justify"
+
+# 保留 on、off 选项 ID，兼容已保存的选择。正文、文内目录和编号大纲共用同一选择。
+[variants.heading-numbering]
+label = "标题自动编号"
+default = "on"
+
+[variants.heading-numbering.choices.on]
+label = "从H2开始"
+
+[variants.heading-numbering.choices.h1]
+label = "从H1开始"
+
+[variants.heading-numbering.choices.h1.vars]
+outline-mode = "latex-outline-h1"
+heading-first-label = "counter(latex-h1)"
+heading-prefix = 'counter(latex-h1) "."'
+toc-title-display = "flex"
+toc-first-numbered = "1"
+toc-h2-weight = "400"
+section-adjacent-gap = "0px"
+
+# 无独立篇名时，H1 使用原 H2 的章节样式，后续标题依次降低一级。
+[variants.heading-numbering.choices.h1.elements.h1]
+align = "left"
+size = "1.5em"
+margin = ["$section-space-before", "$section-space-after"]
+
+[variants.heading-numbering.choices.h1.elements.h2]
+size = "1.25em"
+line-height = "1.25em"
+margin = ["$subsection-space-before", "$subsection-space-after"]
+
+[variants.heading-numbering.choices.h1.elements.h3]
+size = "1.15em"
+line-height = "1.15em"
+
+[variants.heading-numbering.choices.h1.elements.h4]
+size = "1.10em"
+line-height = "1.10em"
+margin = ["$subsection-space-before", "$lower-heading-space-after"]
+
+[variants.heading-numbering.choices.h1.elements.h5]
+size = "1.05em"
+
+[variants.heading-numbering.choices.h1.elements.h6]
+size = "1em"
+
+[variants.heading-numbering.choices.off]
+label = "关闭自动编号"
+
+[variants.heading-numbering.choices.off.vars]
+outline-mode = "latex-outline-off"
+heading-number-display = "none"
+toc-title-display = "flex"
+toc-numbered = "0"
+
+[variants.paper-preview]
+label = "纸面大小"
+default = "large"
+
+[variants.paper-preview.choices.large]
+label = "A4 纸张"
+
+[variants.paper-preview.choices.fit]
+label = "适应窗口"
+
+[variants.paper-preview.choices.fit.vars]
+preview-width = "min(100%, var(--latex-fit-width))"
+preview-shadow = "none"
+# 标题折叠箭头和 H 提示占正文左侧 43px，再留 9px 空隙。
+preview-padding = "32px clamp(52px, 7%, 76px)"
+
+[variants.paper-scale]
+label = "纸面缩放"
+default = "standard"
+
+[variants.paper-scale.choices.actual]
+label = "100%"
+
+[variants.paper-scale.choices.actual.vars]
+paper-scale = 1
+
+[variants.paper-scale.choices.standard]
+label = "125%"
+
+[variants.paper-scale.choices.standard.vars]
+paper-scale = 1.25
+
+[variants.paper-scale.choices.large]
+label = "150%"
+
+[variants.paper-scale.choices.large.vars]
+paper-scale = 1.5

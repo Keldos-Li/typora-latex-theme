@@ -32,7 +32,7 @@ level heading:
 
 table：
 
-<center><strong>table 1　Global / Chinese Desktop operating system Market share</strong> (%)</center>
+<p align="center"><strong>table 1　Global / Chinese Desktop operating system Market share</strong> (%)</p>
 
 | OS   | Windows | macOS | Unknown | Linux | Chrome OS | 其他 |
 | ---- | ------- | ----- | ------- | ----- | --------- | ---- |
