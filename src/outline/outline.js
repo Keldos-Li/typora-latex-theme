@@ -19,7 +19,7 @@ function numberedHeadings(blocks) {
   const counters = [0, 0, 0, 0, 0];
   const headings = [];
   for (const block of blocks) {
-    if (block.type !== "heading" || block.depth !== 0) continue;
+    if (block.type !== "heading" || (block.depth ?? 0) !== 0) continue;
     const level = Number(block.attrs?.level);
     if (!Number.isInteger(level) || level < 1 || level > 6) continue;
     counters.fill(0, level - 1);
