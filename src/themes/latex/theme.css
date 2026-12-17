@@ -488,7 +488,7 @@
   }
 }
 
-/* 已渲染的独立公式只由外距留白。编辑源码、空公式和横向滚动保留原生布局。 */
+/* 已渲染的独立公式用外边距控制上下留白。编辑源码和空公式保留原生布局。 */
 @media screen {
   .wb-editor-scroll .ty-document .md-math-block:not(
     .md-math-block--source-selection, :has([contenteditable="true"])
@@ -504,6 +504,51 @@
     > .md-math-block-preview > mjx-container[display="true"] {
       margin-block: 0;
       padding-block: 0;
+
+      /* 普通公式按 SVG 原有宽度显示，超宽时等比缩小。 */
+      > svg[viewBox] {
+        max-width: 100%;
+        height: auto;
+      }
+    }
+
+    /* 将 MathJax 两侧的留白移到外层，可用宽度不包含这部分留白。 */
+    > .md-math-block-preview:has(> mjx-container[width="full"]) {
+      padding-inline: 2px;
+    }
+  }
+}
+
+/* 带编号的公式由 MathJax 指定最小宽度，外层 SVG 没有 viewBox。
+   在公式容器上记录版心宽度，在 SVG 上用它除以公式实际宽度，连同编号一起缩小。 */
+@property --latex-math-width {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 100vw;
+}
+
+:is(
+  .wb-editor-scroll .ty-document .md-math-block:not(
+    .md-math-block--source-selection, :has([contenteditable="true"])
+  ) > .md-math-block-preview,
+  .typora-export-content .math-display
+):has(> mjx-container[width="full"]) {
+  container-type: inline-size;
+
+  /* 缩放保留原来的布局宽度。支持缩放时，去掉右侧空白滚动区。 */
+  @supports (transform: scale(tan(atan2(1cqi, 1px)))) {
+    overflow-x: hidden;
+  }
+
+  > mjx-container[width="full"] {
+    display: block;
+    padding-inline: 0;
+    --latex-math-width: 100cqi;
+    container-type: inline-size;
+
+    > svg {
+      transform-origin: left center;
+      transform: scale(min(1, tan(atan2(var(--latex-math-width), 100cqi))));
     }
   }
 }
@@ -515,20 +560,11 @@
 
 .ty-document .md-diagram:not(.md-diagram--fullscreen) [data-diagram-language="mermaid"] > .md-diagram-panel-preview > svg,
 .typora-export-content .md-diagram-export--mermaid > svg {
+  /* 保留 SVG 原有宽度，只在超出版心时按比例缩小。 */
+  max-width: 100%;
+  height: auto;
   --latex-diagram-font-size: calc(.85 * var(--ty-font-size));
   zoom: tan(atan2(var(--latex-diagram-font-size), 16px));
-}
-
-@media screen {
-  /* 解除渲染器写在 SVG 上的行内宽度限制。宽图在图框内滚动。 */
-  .ty-document .md-diagram:not(.md-diagram--fullscreen) [data-diagram-language="mermaid"] > .md-diagram-panel-preview > svg,
-  .typora-export-content .md-diagram-export--mermaid > svg {
-    max-width: none !important;
-  }
-
-  .typora-export-content .md-diagram-export--mermaid {
-    overflow-x: auto;
-  }
 }
 
 @media print {

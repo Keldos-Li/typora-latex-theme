@@ -4,11 +4,11 @@
 
 body {
   margin: 0;
-  padding: 6px 2px;
   color: var(--typora-foreground, CanvasText);
   font: 13px / normal var(--outline-font), system-ui, sans-serif;
 }
-ul { list-style: none; margin: 0; padding: 0; }
+ul { list-style: none; margin: 0; padding: 6px 2px; }
+ul:empty { display: none; }
 button {
   display: flex;
   align-items: center;
@@ -33,4 +33,12 @@ button:hover, button:focus-visible {
 button:focus-visible { outline: 2px solid var(--typora-accent, Highlight); outline-offset: -2px; }
 .title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .number { flex: none; font-variant-numeric: tabular-nums; }
-#empty { margin: .5em; }
+
+/* 与 Typora 详情栏的空状态一致。独立视图没有宿主的 --wb-text-faint。 */
+#empty {
+  margin: 0;
+  padding: 20px 16px;
+  color: light-dark(#9a9a9a, #6d6d6d);
+  font: 12px / 1.6 var(--typora-font, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
