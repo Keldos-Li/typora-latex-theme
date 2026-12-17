@@ -57,10 +57,10 @@ reference-section-title: 参考文献
 
 # 计算机工作枢纽——操作系统
 
-<div>
-<center><div style='height:2mm;'></div><div style="font-family:华文楷体;font-size:14pt;">你的名字，12345678909 （学号）</div></center>
-<center><span style="font-family:华文楷体;font-size:9pt;line-height:9mm">浙江大学***** (单位)</span>
-</center>
+<div align="center">
+  <div style='height:2mm;'></div>
+  <div style="font-family:华文楷体;font-size:14pt;">你的名字，12345678909 （学号）</div>
+  <span style="font-family:华文楷体;font-size:9pt;line-height:9mm">浙江大学***** (单位)</span>
 </div>
 
 <div>
@@ -73,10 +73,10 @@ reference-section-title: 参考文献
 
 # Computer Work Hub — Operating System
 
-<div>
-<center><div style='height:2mm;'></div><div style="font-size:14pt;">Author</div></center>
-<center><span style="font-size:9pt;line-height:9mm"><i>Zhejiang University</i></span>
-</center>
+<div align="center">
+  <div style='height:2mm;'></div>
+  <div style="font-size:14pt;">Author</div>
+  <span style="font-size:9pt;line-height:9mm"><i>Zhejiang University</i></span>
 </div>
 
 <div>

@@ -570,6 +570,25 @@ body.wb-printing > #root {
     break-after: avoid-page;
   }
 
+  /* macOS 导出时 break-after 仍可能让标题单独留在页尾。
+     用内边距预留两行正文，再用负外边距抵消，保留原来的段后间距。
+     连续标题交给原生分页处理，避免拆开相邻的章、节标题。 */
+  :is(.typora-export-content, .wb-print-surface) {
+    .md-h1 { --latex-heading-gap: var(--ty-h1-margin-bottom); }
+    .md-h2 { --latex-heading-gap: var(--ty-h2-margin-bottom); }
+    .md-h3 { --latex-heading-gap: var(--ty-h3-margin-bottom); }
+    .md-h4 { --latex-heading-gap: var(--ty-h4-margin-bottom); }
+    .md-h5 { --latex-heading-gap: var(--ty-h5-margin-bottom); }
+    .md-h6 { --latex-heading-gap: var(--ty-h6-margin-bottom); }
+
+    .md-heading:not(.md-heading + .md-heading):has(+ .md-p) {
+      --latex-heading-reserve: calc(2 * var(--ty-line-height) * var(--ty-font-size));
+      break-inside: avoid;
+      padding-block-end: calc(var(--latex-heading-gap) + var(--latex-heading-reserve));
+      margin-block-end: calc(-1 * var(--latex-heading-reserve));
+    }
+  }
+
   :is(.typora-export-content, .wb-print-surface) img {
     break-inside: avoid-page;
   }
@@ -1091,7 +1110,10 @@ body.wb-printing > #root {
     overflow: visible;
   }
 
-  :is(.typora-export-content, .wb-print-surface) :is(.md-table-grid tr, table[role="presentation"]) {
+  /* 表头加一两行数据的短表尽量整表换页，长表仍可按行分页。 */
+  :is(.typora-export-content, .wb-print-surface) :is(
+    .md-table:not(:has(tr:nth-child(4))), .md-table-grid tr, table[role="presentation"]
+  ) {
     break-inside: avoid;
   }
 }
@@ -1166,7 +1188,7 @@ body.wb-printing > #root {
   }
 }
 
-/* 题注和署名本身只占一行。去掉 HTML 块的默认留白，
+/* 去掉居中题注和署名所在 HTML 块的默认留白，
    正文段距及表格自身的间距仍由相邻段落和表格控制。 */
 :is(.ty-document, .typora-export-content) .md-html-block:has(
   > .md-html-block-preview > :is(
@@ -1181,9 +1203,41 @@ body.wb-printing > #root {
   & + .md-table { margin-block-start: .25em; }
 
   @media print {
-    &:has(+ .md-table) { break-after: avoid-page; }
-    :is(.md-p:has(img), .md-html-block:has(img), .md-fences:has(svg)) + & {
+    /* 表题后为表头和首行数据预留空间，短表再多留一行。 */
+    &:has(+ .md-table) {
+      --latex-table-reserve: 4.7em;
+      &:not(:has(+ .md-table tr:nth-child(4))) { --latex-table-reserve: 6.7em; }
+      break-after: avoid-page;
+      break-inside: avoid;
+      padding-block-end: var(--latex-table-reserve);
+      margin-block-end: calc(-1 * var(--latex-table-reserve));
+    }
+
+    :is(.md-p:has(img), .md-html-block:has(img), .md-fences:has(svg), .md-diagram-export) + & {
       break-before: avoid-page;
+    }
+  }
+}
+
+@media print {
+  :is(.typora-export-content, .wb-print-surface) {
+    /* 多行图注与图片放在同一 figure 中时，按整组的实际高度分页。 */
+    figure:has(> figcaption) { break-inside: avoid; }
+
+    /* 独立图片和导出的流程图与图注是相邻块。为单行图注预留一行和少量
+       舍入余量，再用负外边距抵消。图表保留 Typora 的底部内边距和段距。 */
+    :is(.md-p:has(> .md-image:only-child), .md-diagram-export):has(
+      + .md-html-block > .md-html-block-preview > :is(
+        p[align="center" i], div[align="center" i],
+        div[style^="text-align:center" i], div[style^="text-align: center" i]
+      ):only-child:not(.cover)
+    ):not(:has(+ .md-html-block + .md-table)) {
+      --latex-caption-reserve: calc(1lh + .2em);
+      --latex-figure-gap: var(--ty-paragraph-spacing, 1em);
+      &.md-diagram-export { --latex-figure-gap: calc(12px + 1.25em); }
+      break-inside: avoid;
+      padding-block-end: calc(var(--latex-figure-gap) + var(--latex-caption-reserve));
+      margin-block-end: calc(-1 * var(--latex-caption-reserve));
     }
   }
 }
