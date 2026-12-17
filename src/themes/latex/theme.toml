@@ -263,40 +263,60 @@ label = "两端对齐"
 [variants.paragraph-align.choices.justify.vars]
 text-align = "justify"
 
-[variants.toc-title]
-label = "文内目录中的一级标题"
-default = "hide"
-
-[variants.toc-title.choices.hide]
-label = "隐藏"
-
-[variants.toc-title.choices.hide.vars]
-toc-show-title = "none"
-toc-depth-offset = "1"
-
-[variants.toc-title.choices.show]
-label = "显示"
-
-[variants.toc-title.choices.show.vars]
-toc-show-title = "block"
-toc-depth-offset = "0"
-
-# 此处只控制正文和文内目录的显示编号，不写入 Markdown，也不影响右侧编号大纲。
+# 保留 on、off 选项 ID，兼容已保存的选择。正文、文内目录和编号大纲共用同一选择。
 [variants.heading-numbering]
 label = "标题自动编号"
 default = "on"
 
 [variants.heading-numbering.choices.on]
-label = "开启（从二级标题开始）"
+label = "从H2开始"
 
-[variants.heading-numbering.choices.on.vars]
-heading-number-display = "inline"
+[variants.heading-numbering.choices.h1]
+label = "从H1开始"
+
+[variants.heading-numbering.choices.h1.vars]
+outline-mode = "latex-outline-h1"
+heading-first-label = "counter(latex-h1)"
+heading-prefix = 'counter(latex-h1) "."'
+toc-title-display = "flex"
+toc-first-numbered = "1"
+toc-h2-weight = "400"
+section-adjacent-gap = "0px"
+
+# 无独立篇名时，H1 使用原 H2 的章节样式，后续标题依次降低一级。
+[variants.heading-numbering.choices.h1.elements.h1]
+align = "left"
+size = "1.5em"
+margin = ["$section-space-before", "$section-space-after"]
+
+[variants.heading-numbering.choices.h1.elements.h2]
+size = "1.25em"
+line-height = "1.25em"
+margin = ["$subsection-space-before", "$subsection-space-after"]
+
+[variants.heading-numbering.choices.h1.elements.h3]
+size = "1.15em"
+line-height = "1.15em"
+
+[variants.heading-numbering.choices.h1.elements.h4]
+size = "1.10em"
+line-height = "1.10em"
+margin = ["$subsection-space-before", "$lower-heading-space-after"]
+
+[variants.heading-numbering.choices.h1.elements.h5]
+size = "1.05em"
+
+[variants.heading-numbering.choices.h1.elements.h6]
+size = "1em"
 
 [variants.heading-numbering.choices.off]
-label = "关闭"
+label = "关闭自动编号"
 
 [variants.heading-numbering.choices.off.vars]
+outline-mode = "latex-outline-off"
 heading-number-display = "none"
+toc-title-display = "flex"
+toc-numbered = "0"
 
 [variants.paper-preview]
 label = "纸面大小"

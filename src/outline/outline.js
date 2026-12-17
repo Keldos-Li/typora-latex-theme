@@ -15,18 +15,24 @@ function headingTitle(source) {
   return text.replace(/\r?\n(?:=+|-+)\s*$/, "").trim();
 }
 
-function numberedHeadings(blocks) {
-  const counters = [0, 0, 0, 0, 0];
+// 旧版宿主没有提供字体标记时沿用从 H2 开始的行为。
+function firstLevel(theme) {
+  const font = theme?.vars?.["--typora-font"] ?? "";
+  if (font.includes("latex-outline-off")) return null;
+  return font.includes("latex-outline-h1") ? 1 : 2;
+}
+
+function numberedHeadings(blocks, start) {
+  const counters = Array(6).fill(0);
   const headings = [];
   for (const block of blocks) {
-    if (block.type !== "heading" || (block.depth ?? 0) !== 0) continue;
     const level = Number(block.attrs?.level);
     if (!Number.isInteger(level) || level < 1 || level > 6) continue;
-    counters.fill(0, level - 1);
+    counters.fill(0, level);
     let number = "";
-    if (level > 1) {
-      counters[level - 2]++;
-      number = counters.slice(0, level - 1).join(".");
+    if (start !== null && level >= start) {
+      counters[level - 1]++;
+      number = counters.slice(start - 1, level).join(".");
     }
     headings.push({ id: block.id, level, number, title: headingTitle(block.text) || "无标题" });
   }
@@ -34,12 +40,28 @@ function numberedHeadings(blocks) {
 }
 
 let previousHeadings;
+let start = firstLevel(view.theme);
+let headingBlocks = [];
+
+view.onTheme(theme => {
+  const next = firstLevel(theme);
+  if (next === start) return;
+  start = next;
+  render(false);
+});
+
 view.onDocument(({ blocks, switched }) => {
-  const headings = numberedHeadings(blocks);
+  headingBlocks = blocks.filter(block => block.type === "heading" && (block.depth ?? 0) === 0);
+  render(switched);
+});
+
+function render(switched) {
+  const headings = numberedHeadings(headingBlocks, start);
   // 正文编辑不会改变大纲时，保留列表和键盘焦点。
   if (!switched && headings.length === previousHeadings?.length &&
       headings.every((h, i) => h.id === previousHeadings[i].id &&
-        h.level === previousHeadings[i].level && h.title === previousHeadings[i].title)) return;
+        h.level === previousHeadings[i].level && h.number === previousHeadings[i].number &&
+        h.title === previousHeadings[i].title)) return;
 
   const focusedId = document.activeElement?.dataset.blockId;
   const fragment = document.createDocumentFragment();
@@ -70,7 +92,7 @@ view.onDocument(({ blocks, switched }) => {
   previousHeadings = headings;
   if (switched) window.scrollTo(0, 0);
   else restoreFocus?.focus({ preventScroll: true });
-});
+}
 
 list.addEventListener("click", event => {
   const button = event.target.closest("button[data-block-id]");
