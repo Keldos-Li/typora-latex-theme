@@ -322,6 +322,12 @@
   src: local("STKaiti"), local("华文楷体"), local("STKaiTi-Regular-SC");
 }
 
+@font-face {
+  font-family: "华文粗楷";
+  src: local("STCuKai-SC"), local("华文粗楷-SC"), local("STKaiti-Bold"), local("STKaiti Bold");
+  font-weight: 700;
+}
+
 /* Linux 即使同时装有家族宋，也优先用 Noto 或思源宋体绘制弯引号。 */
 @font-face {
   font-family: "LaTeX Noto Quotes";
@@ -717,23 +723,23 @@ body.wb-printing > #root {
   margin-inline-end: 1em;
 }
 
-/* 标题专用的本机字形。把现成的粗黑体、公文楷体和公文仿宋映射到标题的
-   700 字重，避免额外描粗。没有系统标记的导出页也能按字形回退。 */
+/* 公文字形直接用于 700 字重，避免重复描粗。macOS 和没有系统标记的导出页
+   按标题层级优先使用公文黑体、楷体和仿宋，缺少时选用相应的华文粗体。 */
 @font-face {
   font-family: "LaTeX Heading Hei";
-  src: local("STHeitiBold"), local("FZDocHei"), local("FZDHT--GBK1-0");
+  src: local("FZDocHei"), local("FZDHT--GBK1-0"), local("方正公文黑体");
   font-weight: 700;
 }
 
 @font-face {
   font-family: "LaTeX Heading Kai";
-  src: local("FZDocKai"), local("FZDKT--GBK1-0");
+  src: local("FZDocKai"), local("FZDKT--GBK1-0"), local("方正公文楷体");
   font-weight: 700;
 }
 
 @font-face {
   font-family: "LaTeX Heading FangSong";
-  src: local("FZDocFangSong"), local("FZDFS--GBK1-0");
+  src: local("FZDocFangSong"), local("FZDFS--GBK1-0"), local("方正公文仿宋");
   font-weight: 700;
 }
 
@@ -749,7 +755,7 @@ body.wb-printing > #root {
 .latex-paper-title h1,
 .typora-export-content #bibliography.unnumbered,
 :is(.ty-document, .typora-export-content) :is(.md-h1, .md-h2, .md-h3) {
-  --latex-heading-cjk: "LaTeX Heading Hei", "STHeitiBold", "FZDocHei", "华文黑体", "SimHei", "Noto Sans CJK SC", "Source Han Sans SC";
+  --latex-heading-cjk: "LaTeX Heading Hei", "FZDocHei", "华文黑体Bold", "STHeitiBold", "华文黑体", "Heiti SC", "SimHei", "Noto Sans CJK SC", "Source Han Sans SC";
   font-family: var(--ty-user-body-font, var(--latex-quotes, "LaTeX CJK Quotes"), var(--ty-heading-font), var(--latex-heading-cjk), sans-serif);
 
   :root:is([data-os="win"], [data-os="windows"]) & {
@@ -761,7 +767,7 @@ body.wb-printing > #root {
 }
 
 :is(.ty-document, .typora-export-content) .md-h4 {
-  --latex-heading-cjk: "LaTeX Heading Kai", "FZDocKai", "华文楷体", "KaiTi", "Noto Serif CJK SC";
+  --latex-heading-cjk: "LaTeX Heading Kai", "FZDocKai", "华文粗楷", "华文楷体", "KaiTi", "Noto Serif CJK SC";
   font-family: var(--ty-user-body-font, var(--latex-quotes, "LaTeX CJK Quotes"), var(--theme-kai-heading-font), var(--latex-heading-cjk), serif);
 
   :root:is([data-os="win"], [data-os="windows"]) & {

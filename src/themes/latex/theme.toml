@@ -61,7 +61,7 @@ table-header-font = '"Latin Modern Roman", "Latin Modern Roman 10", Times, var(-
 quote-font = '"Latin Modern Roman", "Latin Modern Roman 10", Times, "Times New Roman", var(--latex-quote, "华文仿宋", "STFangsong", "FZDocFangSong", "FangSong", "Songti SC", "Noto Serif CJK SC"), serif'
 
 # 五号为 10.5pt，小四为 12pt。使用 em 的标题和引文随正文缩放。
-# 例如，正文为 12pt 时，二级标题的 1.5em 相当于 18pt。要固定字号，可直接填 "18pt"。
+# 要固定某级标题的字号，可将对应的 size 直接设为 "18pt" 等绝对长度。
 font-size = "10.5pt"
 line-height = 1.618
 
@@ -70,9 +70,14 @@ line-height = 1.618
 paper-width = "21cm"
 paper-margin-x = "2cm"
 content-width = "642.52px"
-paragraph-spacing = "1em"
+paragraph-spacing = "0.4em"
 # 一级题名和引文共用这个间距。
 block-gap = "14px"
+
+# 按五号正文的 ctexart 比例缩放题名、节和小节。正文为 10.5pt 时分别为 18pt、15pt、12pt。
+title-size = "calc(18em / 10.5)"
+section-size = "calc(15em / 10.5)"
+subsection-size = "calc(12em / 10.5)"
 
 # 标题间距参照 ctexart，以 Latin Modern 的小写 x 高度估算 1ex。
 # 二级标题使用 section，三至六级共用 subsection 的段前间距。单独调整某一级可改对应的 margin。
@@ -119,36 +124,37 @@ align = "left"
 # margin 的两个值依次为标题前、后的间距。以 $ 开头的值引用 [vars] 中的同名设置。
 [elements.h1]
 margin = "$block-gap"
-size = "1.9em"
+size = "$title-size"
 align = "center"
 rule = "none"
 
 [elements.h2]
 margin = ["$section-space-before", "$section-space-after"]
-size = "1.5em"
+size = "$section-size"
 rule = "none"
 
 [elements.h3]
 margin = ["$subsection-space-before", "$subsection-space-after"]
-size = "1.25em"
+size = "$subsection-size"
 line-height = "1.25em"
 rule = "none"
 
+# 四至六级标题与正文同号，保留各级的字体、编号和段距。
 [elements.h4]
 margin = ["$subsection-space-before", "$subsection-space-after"]
-size = "1.15em"
+size = "1em"
 line-height = "1.15em"
 rule = "none"
 
 [elements.h5]
 margin = ["$subsection-space-before", "$lower-heading-space-after"]
-size = "1.10em"
+size = "1em"
 line-height = "1.10em"
 rule = "none"
 
 [elements.h6]
 margin = ["$subsection-space-before", "$lower-heading-space-after"]
-size = "1.05em"
+size = "1em"
 line-height = "1.10em"
 rule = "none"
 
@@ -283,31 +289,24 @@ toc-first-numbered = "1"
 toc-h2-weight = "400"
 section-adjacent-gap = "0px"
 
-# 无独立篇名时，H1 使用原 H2 的章节样式，后续标题依次降低一级。
+# 无独立题名时，H1、H2 分别使用节和小节的字号，H3 至 H6 与正文同号。
 [variants.heading-numbering.choices.h1.elements.h1]
 align = "left"
-size = "1.5em"
+size = "$section-size"
 margin = ["$section-space-before", "$section-space-after"]
 
 [variants.heading-numbering.choices.h1.elements.h2]
-size = "1.25em"
+size = "$subsection-size"
 line-height = "1.25em"
 margin = ["$subsection-space-before", "$subsection-space-after"]
 
 [variants.heading-numbering.choices.h1.elements.h3]
-size = "1.15em"
+size = "1em"
 line-height = "1.15em"
 
 [variants.heading-numbering.choices.h1.elements.h4]
-size = "1.10em"
 line-height = "1.10em"
 margin = ["$subsection-space-before", "$lower-heading-space-after"]
-
-[variants.heading-numbering.choices.h1.elements.h5]
-size = "1.05em"
-
-[variants.heading-numbering.choices.h1.elements.h6]
-size = "1em"
 
 [variants.heading-numbering.choices.off]
 label = "关闭自动编号"
