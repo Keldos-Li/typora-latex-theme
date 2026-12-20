@@ -75,6 +75,15 @@
     padding: var(--theme-preview-padding, 1.8cm min(var(--theme-paper-margin-x), 12%) 1.6cm);
   }
 
+  /* 给 HTML 块的唯一根元素加上 no-margin，预览时去掉外框留白，编辑源码时保留边框。 */
+  .ty-document > .md-html-block:has(
+    > .md-html-block-preview > .no-margin:only-child
+  ):not(:has(> .md-html-block-inner [contenteditable="true"])) {
+    margin-block: 0;
+    padding-block: 0;
+    border-width: 0;
+  }
+
   /* 行列中心按屏幕坐标计算，表格手柄需换算到缩放后的正文坐标。 */
   .ty-document .ty-table-column-handle {
     transform: translate3d(calc((var(--ty-table-handle-x, 0px) + 50%) / var(--paper-scale, 1) - 50%), var(--ty-table-handle-y, 0px), 0);

@@ -6,19 +6,18 @@ reference-section-title: 参考文献
 ---
 
 <div class="cover" style="break-after:page;font-family:方正公文仿宋;width:100%;height:100%;border:none;margin: 0 auto;text-align:center;">
-    <div style="width:50%;margin: 0 auto;height:0;padding-bottom:6%;">
+    <div style="width:50%;margin: 0 auto;height:0;padding-top:12mm;padding-bottom:6%;">
         </br>
         <img src="https://raw.githubusercontent.com/Keldos-Li/pictures/main/typora-latex-theme/ZJU-name.svg" alt="校名" style="width:100%;"/>
     </div>
     </br></br></br></br></br>
-    <div style="width:30%;margin: 0 auto;height:0;padding-bottom:10%;">
-        <img src="https://raw.githubusercontent.com/Keldos-Li/pictures/main/typora-latex-theme/ZJU-logo.svg" alt="校徽" style="width:100%;"/>
+    <div style="width:30%;margin: 0 auto;">
+        <img src="https://raw.githubusercontent.com/Keldos-Li/pictures/main/typora-latex-theme/ZJU-logo.svg" alt="校徽" style="display:block;width:100%;"/>
     </div>
-    </br></br></br></br></br></br></br></br>
-    <span style="font-family:华文黑体Bold;text-align:center;font-size:20pt;margin: 10pt auto;line-height:30pt;">《论文名称》</span>
-    <p style="text-align:center;font-size:14pt;margin: 0 auto">论文类型 </p>
-    </br>
-    </br>
+    <div style="min-height:68mm;align-content:center;">
+        <span style="font-family:华文黑体Bold;text-align:center;font-size:20pt;margin: 10pt auto;line-height:30pt;">《论文名称》</span>
+        <p style="text-align:center;font-size:14pt;margin: 0 auto">论文类型 </p>
+    </div>
     <table style="border:none;text-align:center;width:72%;font-family:仿宋;font-size:14px; margin: 0 auto;">
     <tbody style="font-family:方正公文仿宋;font-size:12pt;">
         <tr style="font-weight:normal;">
@@ -57,13 +56,12 @@ reference-section-title: 参考文献
 
 # 计算机工作枢纽——操作系统
 
-<div align="center">
-  <div style='height:2mm;'></div>
-  <div style="font-family:华文楷体;font-size:14pt;">你的名字，12345678909 （学号）</div>
-  <span style="font-family:华文楷体;font-size:9pt;line-height:9mm">浙江大学***** (单位)</span>
+<div class="no-margin" align="center" style="font-family:华文楷体;line-height:1.35;padding:0.4em 0 1.2em;">
+  <div style="font-size:calc(11.5em / 10.5);">你的名字，12345678909 （学号）</div>
+  <div style="font-size:calc(10em / 10.5);">浙江大学***** (单位)</div>
 </div>
 
-<div>
+<div class="no-margin" style="padding-bottom:1.5em">
 <div style="width:58px;float:left; font-family:方正公文黑体;">摘　要：</div>
 <div style="overflow:hidden; font-family:华文楷体;">在信息化时代背景下，计算机操作系统在各行业领域中得到广泛应用。本文试图通过对计算机系统概念、功能和分类、历史的介绍，大致地给出对计算机操作系统的认识，并通过对当前主流桌面操作系统Windows和macOS的简要介绍，使读者能够对现代图形界面操作系统有一个较为全面的了解，从而喜欢上某一个操作系统，供读者参考。</div>
 <div style="width:58px;float:left; font-family:方正公文黑体;">关键词：</div>
@@ -73,15 +71,14 @@ reference-section-title: 参考文献
 
 # Computer Work Hub — Operating System
 
-<div align="center">
-  <div style='height:2mm;'></div>
-  <div style="font-size:14pt;">Author</div>
-  <span style="font-size:9pt;line-height:9mm"><i>Zhejiang University</i></span>
+<div class="no-margin" align="center" style="line-height:1.35;padding:0.4em 0 1.2em;">
+  <div style="font-size:calc(11.5em / 10.5);">Author</div>
+  <div style="font-size:calc(10em / 10.5);">Zhejiang University</div>
 </div>
 
-<div>
+<div class="no-margin" style="padding-bottom:1.5em">
 <div style="width:92px;float:left;line-height:16pt"><b>Abstract: </b></div>
-<div style="overflow:hidden;line-height:16pt">Under the background of the information age, computer operating systems are widely used in various industries. This paper tries to give a general understanding of the computer operating system by introducing the concept, functions and classifications, and history of computer systems. And by briefly introducing the current mainstream desktop operating systems Windows and macOS, readers can have a comprehensive view of modern graphical interface operating systems, and get to know thus begin to like one of them. This article is for readers' reference.</div>
+<div style="overflow:hidden;line-height:16pt">Under the background of the information age, computer operating systems are widely used in various industries. This paper tries to give a general understanding of the computer operating system by introducing the concept, functions and classifications, and history of computer systems. And by briefly introducing the current mainstream desktop operating systems Windows and macOS, readers can have a comprehensive view of modern graphical interface operating systems, and get to know thus begin to like one of them. This article is for readers’ reference.</div>
 <div style="width:92px;float:left;line-height:16pt"><b>Key Words: </b></div>
 <div style="overflow:hidden;line-height:16pt">Computer; Operating System; Function; Development; Windows; macOS;</div>
 </div>
@@ -206,7 +203,7 @@ for i in range(10):
 #### 移动操作系统
 
 　　在1990年代初期，Psion推出了小型移动计算设备Psion Series 3 PDA。它支持在名为EPOC的操作系统上运行的用户编写的应用程序。EPOC的更高版本成为Symbian，被用于诺基亚、爱立信、索尼爱立信、摩托罗拉、三星等手机；塞班在2010年之前曾是世界上使用最广泛的智能手机操作系统。微软也推出过Windows Mobile系列系统，它在2007年达到顶峰时，曾是美国智能手机最常用的操作系统。
-　　Microsoft于2010年通过Windows Phone重新进入了移动操作系统市场，并在2015年被更新的Windows 10 Mobile取代。Windows 10 Mobile是Windows 10操作系统的分支版本，专为屏幕尺寸低于8寸的智能手机和平板电脑运行。它采用ARM架构和IA-32处理器架构，为移动设备提供了"强大的功能"。其中包括同步处理功能、通用应用、从Android和iOS的平台移植的应用、将设备连接至外部屏幕、可使用类似PC的鼠标和键盘输入等。尽管设想与愿景十分美好，但最终呈现效果始终不尽人意。2020年1月14日，因为Windows 10 Mobile使用人数太少，欠缺App开发人员，该系统正式停止更新，最后一个版本号停留在1709（10.0.15254.603）。许多人对Windows 10 Mobile的结局感到痛心疾首，读者可以通过[这里](https://www.microsoft.com/en-us/windows/windows-10-mobile-specifications)尝试为您的手机安装该系统。
+　　Microsoft于2010年通过Windows Phone重新进入了移动操作系统市场，并在2015年被更新的Windows 10 Mobile取代。Windows 10 Mobile是Windows 10操作系统的分支版本，专为屏幕尺寸低于8寸的智能手机和平板电脑运行。它采用ARM架构和IA-32处理器架构，为移动设备提供了“强大的功能”。其中包括同步处理功能、通用应用、从Android和iOS的平台移植的应用、将设备连接至外部屏幕、可使用类似PC的鼠标和键盘输入等。尽管设想与愿景十分美好，但最终呈现效果始终不尽人意。2020年1月14日，因为Windows 10 Mobile使用人数太少，欠缺App开发人员，该系统正式停止更新，最后一个版本号停留在1709（10.0.15254.603）。许多人对Windows 10 Mobile的结局感到痛心疾首，读者可以通过[这里](https://www.microsoft.com/en-us/windows/windows-10-mobile-specifications)尝试为您的手机安装该系统。
 　　Apple在2007年推出了iPhone及其操作系统，后者称为iPhone OS（也就是如今的iOS），它与Mac OS X一样，都基于类似Unix的Darwin。除了这些基础之外，它还引入了功能强大且创新的图形用户界面，该界面后来也用于Apple的平板电脑iPad上。（后来Apple将iPad上的操作系统与手机端区分开，改叫iPadOS。）一年后，基于经过修改的Linux内核，Google引入了具有自己的图形用户界面的Android。
 　　截止本文完稿，iOS已更新至iOS 14.3；Android已更新至Android 11（Beta 3）。读者可以分别点击[这里](https://www.apple.com.cn/ios/)和[这里](https://android.com/)查看关于这两个操作系统的更多官方信息。
 　　除了这些，移动领域还竞争着各种各样的其他移动操作系统。不过如今移动端主流的操作系统只有iOS和Android系统及基于Android内核修改的其他“换壳”安卓系统。
