@@ -408,8 +408,37 @@
 }
 
 @media print {
-  :is(.typora-export-content, .wb-print-surface) {
-    a:not(.md-toc-inner) { text-decoration: none; }
+  :root {
+    --theme-text: var(--theme-print-text);
+    --theme-math-color: var(--theme-print-math);
+  }
+
+  :is(.typora-export-content, .wb-print-surface) a:not(.md-toc-inner) {
+    text-decoration: none;
+  }
+}
+
+/* MathJax 按 ex 排版。编辑器和导出共用 Paper Roman 的缩放比例和基线偏移。 */
+:is(.ty-document, .typora-export-content, .wb-print-surface) :is(
+  .md-inline-math-rendered, .md-math-block-preview, .math-inline, .math-display
+):has(> mjx-container[jax="SVG"]) {
+  --latex-math-scale: 1.03;
+  color: var(--theme-math-color, inherit);
+  translate: 0 calc(.075em * var(--latex-math-scale) - .0017em);
+
+  /* 按 MathJax 的 0.442em 换算，带编号公式的最小宽度也采用同一比例。 */
+  > mjx-container[jax="SVG"] > svg,
+  > mjx-container[jax="SVG"][width="full"] {
+    font-size-adjust: calc(.442 * var(--latex-math-scale));
+  }
+
+  /* 原生打印用普通 span 包裹行内公式，改为行内块才能平移。 */
+  &.math-inline { display: inline-block; }
+
+  /* 编辑器的块级 SVG 会忽略 MathJax 按公式深度计算的 vertical-align。 */
+  &:is(.md-inline-math-rendered, .math-inline) > mjx-container[jax="SVG"] > svg {
+    display: inline;
+    overflow: visible;
   }
 }
 

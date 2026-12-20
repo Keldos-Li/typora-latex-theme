@@ -96,6 +96,10 @@ heading = "$text"
 muted = "$text"
 quote-rule = "hsl(0, 0%, 70%)"
 
+# PDF 和打印使用黑色正文。MathJax 的笔画较粗，公式沿用深灰色。
+print-text = "#000000"
+print-math = "#333333"
+
 [vars.light]
 paper-shadow = "#cccccc"
 # 脚注编号悬停底色，末两位为不透明度。
@@ -111,7 +115,8 @@ fold-guide = "#d4d4d4"
 paper-shadow = "#101010"
 footnote-hover = "#ffffff24"
 bg = "#1e1e1e"
-text = "#dddddd"
+text = "#ffffff"
+math-color = "#e8e8e8"
 link = "#8bb1f9"
 hr = "#888888"
 inline-code-shade = "#ffffff18"
