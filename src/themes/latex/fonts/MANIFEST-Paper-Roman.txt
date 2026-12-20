@@ -12,8 +12,9 @@ lmroman10-bold.otf      -> paper-roman-bold.woff2
 lmroman10-bolditalic.otf -> paper-roman-bolditalic.woff2
 
 The derivative lowers outlines and alignment hints by 75/1000 em, then
-scales the face by 17/16 about the baseline, including side bearings,
-advances, line metrics and GPOS kerning. GSUB substitutions are preserved.
+scales the face to approximately 103% (16000/15534) about the baseline,
+including side bearings, advances, line metrics and GPOS kerning.
+GSUB substitutions are preserved.
 The faces are renamed and packaged as WOFF2. The original font authors
 are not responsible for this derivative.
 

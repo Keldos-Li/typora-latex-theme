@@ -1062,7 +1062,7 @@ body.wb-printing > #root {
   ul.md-list > .md-list-item::marker { font-weight: var(--latex-list-weight); }
 }
 
-/* 导出保留可选中的字符。抵消主题西文 17/16 倍缩放与基线偏移。 */
+/* 导出保留可选中的字符。抵消主题西文 1.03 倍缩放与基线偏移。 */
 :root:not([data-ty-list-bullet]) .typora-export-content ul.md-list > .md-list-item:not(.md-task-list-item) {
   list-style: none;
   &::before {
@@ -1072,7 +1072,7 @@ body.wb-printing > #root {
     top: 0;
     font-weight: var(--latex-list-weight);
     color: var(--ty-list-marker-color, currentColor);
-    transform: translateY(-.05em) scale(calc(16 / 17));
+    transform: translateY(-.05em) scale(calc(1 / 1.03));
     transform-origin: right center;
   }
 }

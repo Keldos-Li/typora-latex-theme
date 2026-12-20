@@ -17,7 +17,7 @@ from fontTools.ttLib.scaleUpem import scale_upem
 
 UPSTREAM_SHA256 = "5b0236051d3728be6616f1b274e3b910473875b5a3ef9382f0ef00384ddb161b"
 SHIFT_EM = -0.075
-SCALE_NUM, SCALE_DEN = 17, 16
+ROMAN_SCALE = 1.03
 
 
 def shift_outlines(font):
@@ -47,18 +47,19 @@ def shift_outlines(font):
 
 
 def enlarge_face(font):
-    # Exact 17/16 without rounding individual CFF deltas or kerning pairs.
-    # Scaling the advance as well keeps each glyph centred in its new cell.
-    upem = font["head"].unitsPerEm
-    scale_upem(font, upem * SCALE_NUM)
-    font["head"].unitsPerEm = upem * SCALE_DEN
+    # Use an integer grid to keep CFF deltas, advances and kerning proportional.
+    # Round only the em size (16000 / 15534 is about 1.03).
+    grid = 16
+    upem = font["head"].unitsPerEm * grid
+    scale_upem(font, upem)
+    font["head"].unitsPerEm = round(upem / ROMAN_SCALE)
     top = font["CFF "].cff[0]
     unit = 1 / font["head"].unitsPerEm
     top.FontMatrix = [unit, 0, 0, unit, 0, 0]
     # FontTools leaves these CFF hint parameters in the original grid.
-    top.Private.BlueScale /= SCALE_NUM
-    top.Private.BlueShift *= SCALE_NUM
-    top.Private.BlueFuzz *= SCALE_NUM
+    top.Private.BlueScale /= grid
+    top.Private.BlueShift *= grid
+    top.Private.BlueFuzz *= grid
 
 
 def build_face(data, family, style, dest):
