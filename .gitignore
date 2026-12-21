@@ -1,6 +1,8 @@
 Fonts/
+!/src/themes/latex/fonts/
 **/build/
 **/.sass-cache/
-**/latex-theme/
+/legacy/latex-theme/
+/dist/
 **/.DS_Store
 .idea/**

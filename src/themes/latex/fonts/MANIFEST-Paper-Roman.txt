@@ -1,0 +1,23 @@
+LaTeX Paper Roman is a derived work maintained by the Typora LaTeX Theme project.
+Source: Latin Modern Roman 10, version 2.004, by Bogusław Jackowski and Janusz M. Nowacki.
+Original distribution: https://www.gust.org.pl/projects/e-foundry/latin-modern/
+Unmodified OpenType fonts: https://www.gust.org.pl/projects/e-foundry/latin-modern/download/lm2.004otf.zip
+Original ZIP SHA-256: 5b0236051d3728be6616f1b274e3b910473875b5a3ef9382f0ef00384ddb161b
+License: GUST Font License 1.0 (included), under LPPL 1.3c or later.
+LPPL: https://www.latex-project.org/lppl/lppl-1-3c/
+
+lmroman10-regular.otf   -> paper-roman-regular.woff2
+lmroman10-italic.otf    -> paper-roman-italic.woff2
+lmroman10-bold.otf      -> paper-roman-bold.woff2
+lmroman10-bolditalic.otf -> paper-roman-bolditalic.woff2
+
+The derivative lowers outlines and alignment hints by 75/1000 em, then
+scales the face to approximately 103% (16000/15534) about the baseline,
+including side bearings, advances, line metrics and GPOS kerning.
+GSUB substitutions are preserved.
+The faces are renamed and packaged as WOFF2. The original font authors
+are not responsible for this derivative.
+
+To reproduce from the repository root, use the versions pinned in the script.
+HarfBuzz affects the serialization of the GPOS and GSUB tables.
+uv run --python 3.12 scripts/prepare-paper-fonts.py /path/to/lm2.004otf.zip

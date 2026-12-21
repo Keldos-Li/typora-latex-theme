@@ -34,7 +34,7 @@ description: 这个 block 块是 YAML front matters
 
 表格：
 
-<center><strong>表 2  全球/中国桌面操作系统市场份额占比（%）</strong></center>
+<p align="center"><strong>表 2  全球/中国桌面操作系统市场份额占比（%）</strong></p>
 
 | OS   | Windows | macOS | Unknown | Linux | Chrome OS | 其他 |
 | ---- | ------- | ----- | ------- | ----- | --------- | ---- |
