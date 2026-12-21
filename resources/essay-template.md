@@ -194,11 +194,7 @@ for i in range(10):
 
 #### 个人电脑
 
-　　个人电脑市场目前分为两大阵营，此两种架构分别有支持的操作系统：
-
-| <span style="font-family:'Latin Modern Roman',宋体-简;font-weight:750">Apple  Mac</span> | <span style="font-family:'Latin Modern Roman',宋体-简;font-weight:normal">macOS（原Mac OS X）、Windows（当前仅支持Intel平台，但有消息称ARM版Windows也即将支持使用Apple Silicon的Mac）、Linux、BSD </span> |
-| ----------------- | ------------------------------------------------------------|
-| **IBM** **兼容PC** | Windows、Linux、BSD、macOS（非正式支持，俗称黑苹果）         |
+　　个人电脑常用的操作系统有 Windows、macOS 和 Linux 等。
 
 #### 移动操作系统
 
