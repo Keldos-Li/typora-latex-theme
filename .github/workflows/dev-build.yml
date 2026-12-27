@@ -22,6 +22,6 @@ jobs:
           unzip -t dist/typora-latex.typora-extension
       - uses: actions/upload-artifact@v7
         with:
-          name: typora-latex
           path: dist/typora-latex.typora-extension
+          archive: false
           if-no-files-found: error
