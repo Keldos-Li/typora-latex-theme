@@ -10,68 +10,101 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
 
-from fontTools.cffLib.specializer import commandsToProgram, programToCommands
+from fontTools.cffLib.specializer import (
+    commandsToProgram, generalizeCommands, programToCommands, specializeCommands,
+)
 from fontTools.ttLib import TTFont
-from fontTools.ttLib.scaleUpem import scale_upem
+from fontTools.ttLib.scaleUpem import ScalerVisitor
 
 
 UPSTREAM_SHA256 = "5b0236051d3728be6616f1b274e3b910473875b5a3ef9382f0ef00384ddb161b"
 SHIFT_EM = -0.075
 ROMAN_SCALE = 1.03
+ROMAN_UPM = 2048
 
 
-def shift_outlines(font):
+def scale_stems(args, scale, offset):
+    """Scale absolute stem edges, then encode them as Type 2 deltas."""
+    result = []
+    previous = 0
+    for delta, width in zip(args[::2], args[1::2], strict=True):
+        start = offset + delta
+        offset = start + width
+        left, right = scale(start), scale(offset)
+        # Ghost hints encode a single edge with a special negative width.
+        if width == -21:
+            left = right + 21
+        elif width == -20:
+            right = left - 20
+        result.extend((left - previous, right - left))
+        previous = right
+    return result
+
+
+def roman_program(glyph, advance, scale, dy):
+    # Generalize compact operators to relative (x, y) pairs. Round absolute
+    # points so errors don't accumulate across curves and contours.
+    glyph.decompile()
+    commands = generalizeCommands(programToCommands(glyph.program))
+    source = [0, dy]
+    target = [0, 0]
+    for op, args in commands:
+        if op in ("rmoveto", "rlineto", "rrcurveto"):
+            for i, delta in enumerate(args):
+                axis = i % 2
+                source[axis] += delta
+                point = scale(source[axis])
+                args[i] = point - target[axis]
+                target[axis] = point
+        elif op in ("hstem", "hstemhm"):
+            args[:] = scale_stems(args, scale, dy)
+        elif op in ("vstem", "vstemhm") or (not op and len(args) > 1):
+            # Vertical stems can also appear implicitly before a hint mask.
+            args[:] = scale_stems(args, scale, 0)
+        elif not op and isinstance(args[0], (int, float)):
+            # Use hmtx even when the source CFF width is fractional.
+            args[0] = scale(advance) - scale(glyph.private.nominalWidthX)
+    return commandsToProgram(specializeCommands(commands, generalizeFirst=False))
+
+
+def prepare_roman(font):
+    upem = font["head"].unitsPerEm
+    dy = round(SHIFT_EM * upem)
+    scaler = ScalerVisitor(ROMAN_UPM * ROMAN_SCALE / upem)
     cff = font["CFF "].cff
     cff.desubroutinize()
     top = cff[0]
-    dy = round(SHIFT_EM * font["head"].unitsPerEm)
-    for glyph in top.CharStrings.values():
-        glyph.decompile()
-        commands = programToCommands(glyph.program)
-        # Type 2 hints and contours use deltas. Move the origin of each once.
-        moved_stems = False
-        for index, (op, args) in enumerate(commands):
-            if op in ("hstem", "hstemhm") and not moved_stems:
-                args[0] += dy
-                moved_stems = True
-            if op == "hmoveto":
-                commands[index] = ("rmoveto", [args[0], dy])
-                break
-            if op in ("vmoveto", "rmoveto"):
-                args[-1] += dy
-                break
-        glyph.setProgram(commandsToProgram(commands))
+    programs = {}
+    for name in font.getGlyphOrder():
+        advance, _ = font["hmtx"][name]
+        programs[name] = roman_program(top.CharStrings[name], advance, scaler.scale, dy)
     for key in ("BlueValues", "OtherBlues", "FamilyBlues", "FamilyOtherBlues"):
         if hasattr(top.Private, key):
             setattr(top.Private, key, [y + dy for y in getattr(top.Private, key)])
 
-
-def enlarge_face(font):
-    # Use an integer grid to keep CFF deltas, advances and kerning proportional.
-    # Round only the em size (16000 / 15534 is about 1.03).
-    grid = 16
-    upem = font["head"].unitsPerEm * grid
-    scale_upem(font, upem)
-    font["head"].unitsPerEm = round(upem / ROMAN_SCALE)
-    top = font["CFF "].cff[0]
-    unit = 1 / font["head"].unitsPerEm
+    # Scale metrics, kerning and hint zones together. Replace FontTools'
+    # independently rounded CFF deltas with the point-rounded programs.
+    scaler.visit(font)
+    for name, program in programs.items():
+        top.CharStrings[name].setProgram(program)
+    font["head"].unitsPerEm = ROMAN_UPM
+    unit = 1 / ROMAN_UPM
     top.FontMatrix = [unit, 0, 0, unit, 0, 0]
-    # FontTools leaves these CFF hint parameters in the original grid.
-    top.Private.BlueScale /= grid
-    top.Private.BlueShift *= grid
-    top.Private.BlueFuzz *= grid
+    top.Private.BlueScale /= scaler.scaleFactor
+    top.Private.BlueShift = scaler.scale(top.Private.BlueShift)
+    top.Private.BlueFuzz = scaler.scale(top.Private.BlueFuzz)
 
 
 def build_face(data, family, style, dest):
     font = TTFont(BytesIO(data), recalcTimestamp=False)
     # Preserve Mono's original baseline and fixed advances.
     if family == "Roman":
-        shift_outlines(font)
-        enlarge_face(font)
+        prepare_roman(font)
     family_name = "LaTeX Paper " + family
     name = family_name + " " + style
     ps_name = f"LaTeXPaper{family}-" + style.replace(" ", "")
-    names = {1: family_name, 2: style, 3: ps_name + "-2", 4: name, 6: ps_name,
+    unique_id = ps_name + ("-3" if family == "Roman" else "-2")
+    names = {1: family_name, 2: style, 3: unique_id, 4: name, 6: ps_name,
              16: family_name, 17: style}
     for record in font["name"].names:
         if record.nameID in names:
