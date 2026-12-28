@@ -44,7 +44,7 @@ Markdown 的轻量化特性，使您可以专注于论文内容而不用担心�
 ```markdown
 表格：
 
-<center><strong>表 2  全球/中国桌面操作系统市场份额占比（%）</strong></center>
+<p align="center"><strong>表 2  全球/中国桌面操作系统市场份额占比（%）</strong></p>
 
 | OS   | Windows | macOS | Unknown | Linux | Chrome OS | 其他 |
 | ---- | ------- | ----- | ------- | ----- | --------- | ---- |
@@ -74,6 +74,25 @@ input[/输入a,b/] --> if{a%b=0 ?}
 if --->|yes| f1[GCD = b] --> B(结束)
 if --->|no| f2["a, b = b, a % b "]-->if
 ​```
+```
+
+#### 插图与图注
+
+在 Typora 2 中，单独成段的图片或 Mermaid 图后空一行，再写居中的单行图注。导出 PDF 时，主题会尽量让图和图注留在同一页。
+
+```markdown
+![](example.png)
+
+<p align="center"><strong>图 1　研究范围</strong></p>
+```
+
+如果插图的图注较长，可以把图片和图注放在同一个 `<figure>` 中，按整组的实际高度分页。
+
+```html
+<figure>
+  <img src="example.png" alt="研究范围">
+  <figcaption>图 1　研究范围及各区域的划分依据</figcaption>
+</figure>
 ```
 
 #### 公式

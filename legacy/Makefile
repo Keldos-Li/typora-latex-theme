@@ -1,4 +1,4 @@
-base_dir = $(shell pwd)
+base_dir := $(CURDIR)
 
 target_dir = $(base_dir)/latex-theme
 working_dir = $(base_dir)/build
@@ -8,20 +8,17 @@ linux = linux
 typora = typora
 pandoc = pandoc
 
-$(shell mkdir -p $(working_dir))
-$(shell mkdir -p $(target_dir))
-
-$(shell cp -r $(base_dir)/scss $(working_dir)/scss)
-$(shell cp -r $(base_dir)/headers $(working_dir)/headers)
+.PHONY: all
+all: typora-v1
 
 # $(1) is the name of operating system, $(2) is typora or pandoc, $(3) is light or dark theme
 define build
 	mkdir -p $(target_dir)/$(1)-$(2)
 	mkdir -p $(target_dir)/$(1)-$(2)/target
 	if [ "$(3)" = "light" ]; then \
-		dart-sass --no-source-map --style expanded $(working_dir)/headers/$(1)/$(3).scss $(target_dir)/$(1)-$(2)/target/latex.css; \
+		dart-sass --no-source-map --style expanded $(base_dir)/headers/$(1)/$(3).scss $(target_dir)/$(1)-$(2)/target/latex.css; \
 	else \
-		dart-sass --no-source-map --style expanded $(working_dir)/headers/$(1)/$(3).scss $(target_dir)/$(1)-$(2)/target/latex-$(3).css; \
+		dart-sass --no-source-map --style expanded $(base_dir)/headers/$(1)/$(3).scss $(target_dir)/$(1)-$(2)/target/latex-$(3).css; \
 	fi
 endef
 
@@ -34,10 +31,10 @@ define build-typora
 	else \
 		cp $(base_dir)/scripts/install.sh $(target_dir)/$(1)-$(typora); \
 	fi;
-	cp $(base_dir)/README.md $(target_dir)/$(1)-$(typora)
+	cp $(base_dir)/INSTALL.md $(target_dir)/$(1)-$(typora)/README.md
 	cp $(base_dir)/../LICENSE $(target_dir)/$(1)-$(typora)
 	cp $(base_dir)/../credits.md $(target_dir)/$(1)-$(typora)
-	cp -r $(base_dir)/../resources $(target_dir)/$(1)-$(typora)/resources
+	cp -r $(base_dir)/resources $(target_dir)/$(1)-$(typora)/
 endef
 
 define build-pandoc
@@ -45,11 +42,11 @@ define build-pandoc
 	$(call build,$(linux),$(pandoc),dark)
 endef
 
-.PHONY: all
-all: windows macos linux
+.PHONY: typora-v1
+typora-v1: windows macos linux
 
 .PHONY: all-and-compress
-all-and-compress: all
+all-and-compress: typora-v1
 	cd $(target_dir)/$(windows)-$(typora); zip -r $(target_dir)/latex-theme-$(windows).zip ./*
 	cd $(target_dir)/$(macos)-$(typora); zip -r $(target_dir)/latex-theme-$(macos).zip ./*
 	cd $(target_dir)/$(linux)-$(typora); zip -r $(target_dir)/latex-theme-$(linux).zip ./*
