@@ -1,41 +1,146 @@
 name: Release
 
 on:
-  push:
-    tags:
-      - v*
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+      - .github/scripts/*release*.py
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: 发布类型
+        type: choice
+        required: true
+        options:
+          - typora-2-beta
+          - typora-1
+          - typora-2-stable
+      tag:
+        description: 可选标签（留空自动递增）
+        type: string
+      publish:
+        description: 发布至 GitHub Releases（默认只试打包）
+        type: boolean
+        default: false
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: release-${{ github.event.pull_request.number || 'manual' }}
+  cancel-in-progress: false
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        channel: ${{ fromJSON(github.event_name == 'pull_request' && '["typora-1","typora-2-beta"]' || format('[{0}]', toJSON(inputs.channel))) }}
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+      previous: ${{ steps.plan.outputs.previous }}
+      latest: ${{ steps.plan.outputs.latest }}
+      prerelease: ${{ steps.plan.outputs.prerelease }}
+      sha: ${{ steps.source.outputs.commit }}
+    env:
+      CHANNEL: ${{ matrix.channel }}
+      TAG: ${{ inputs.tag }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Build and check Typora 2 extension
-        run: |
-          python3 scripts/package-extension.py
-          node --check src/outline/outline.js
-          unzip -t dist/typora-latex.typora-extension
-      - uses: softprops/action-gh-release@v3
+      - name: Test release rules
+        run: python3 -m unittest discover -s .github/scripts -p 'test_release.py'
+      - name: Check out the source to package
+        id: source
+        uses: actions/checkout@v6
         with:
-          files: dist/typora-latex.typora-extension
-          fail_on_unmatched_files: true
-          body: |
-            ## Typora 2 Beta
+          ref: ${{ matrix.channel == 'typora-1' && 'refs/heads/typora-1' || github.sha }}
+          path: source
+          persist-credentials: false
+      - name: Select version and prepare download links
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" > releases.json
+          python3 .github/scripts/release.py "$CHANNEL" --tag "$TAG"
+      - name: Install Dart Sass
+        if: matrix.channel == 'typora-1'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/sass" --ignore-scripts --no-audit --no-fund sass@1.99.0
+          ln -s "$RUNNER_TEMP/sass/node_modules/.bin/sass" "$RUNNER_TEMP/sass/dart-sass"
+          echo "$RUNNER_TEMP/sass" >> "$GITHUB_PATH"
+      - name: Build release packages
+        working-directory: source
+        run: |
+          mkdir ../assets
+          if [[ "$CHANNEL" == typora-1 ]]; then
+            make -C src all-and-compress -j3
+            cp src/latex-theme/latex-theme-{macos,windows,linux}.zip ../assets/
+          elif [[ -f scripts/build.py ]]; then
+            node --check toolkit/src/outline/outline.js
+            python3 scripts/build.py
+            cp dist/latex.typora-theme dist/latex-toolkit.typora-extension ../assets/
+          else
+            node --check src/outline/outline.js
+            python3 scripts/package-extension.py
+            cp dist/typora-latex.typora-extension ../assets/
+          fi
+      - name: Validate packages and preview release
+        env:
+          VERSION: ${{ steps.plan.outputs.tag }}
+          SHA: ${{ steps.source.outputs.commit }}
+          LATEST: ${{ steps.plan.outputs.latest }}
+          PRERELEASE: ${{ steps.plan.outputs.prerelease }}
+        run: |
+          python3 .github/scripts/release.py "$CHANNEL" --tag "$VERSION" --check
+          {
+            echo "# $VERSION · $SHA"
+            echo "Pre-release: $PRERELEASE · Latest: $LATEST"
+            echo
+            cat notes.md
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-${{ matrix.channel }}
+          path: |
+            assets/
+            notes.md
+          if-no-files-found: error
 
-            下载 [typora-latex.typora-extension](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/typora-latex.typora-extension)，在「设置 → 扩展」从本地文件安装并启用，再到「设置 → 视图」选择 LaTeX。
-
-            扩展内含论文主题和只读编号大纲。
-
-            [模板与示例](https://github.com/${{ github.repository }}/tree/${{ github.ref_name }}/resources)
-
-            ## Typora 1.x
-
-            请按操作系统下载[主题 v0.3.3](https://github.com/Keldos-Li/typora-latex-theme/releases/tag/v0.3.3) 的安装包，解压后按包内 README 安装。v0.3.3 是主题版本号。
-
-            [macOS ZIP](https://github.com/Keldos-Li/typora-latex-theme/releases/download/v0.3.3/latex-theme-macos.zip) · [Windows ZIP](https://github.com/Keldos-Li/typora-latex-theme/releases/download/v0.3.3/latex-theme-windows.zip) · [Linux ZIP](https://github.com/Keldos-Li/typora-latex-theme/releases/download/v0.3.3/latex-theme-linux.zip)
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-${{ inputs.channel }}
+      - name: Create tag and release at the tested commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.build.outputs.tag }}
+          SHA: ${{ needs.build.outputs.sha }}
+          PREVIOUS: ${{ needs.build.outputs.previous }}
+          PRERELEASE: ${{ needs.build.outputs.prerelease }}
+          LATEST: ${{ needs.build.outputs.latest }}
+        run: |
+          refs=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$TAG" --jq '.[].ref')
+          if grep -Fxq "refs/tags/$TAG" <<< "$refs"; then
+            echo "::error::Tag $TAG already exists"
+            exit 1
+          fi
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          args=()
+          if [[ -n "$PREVIOUS" ]]; then args+=(--notes-start-tag "$PREVIOUS"); fi
+          gh release create "$TAG" assets/* --target "$SHA" --title "$TAG" \
+            --prerelease="$PRERELEASE" --latest="$LATEST" --generate-notes \
+            --notes "$(cat notes.md)" "${args[@]}"
