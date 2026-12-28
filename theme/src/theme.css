@@ -27,8 +27,8 @@
 }
 
 /* View SDK 只转发容器的计算字体，不转发主题选项。用末位后备名传递编号模式，
-   仅匹配本扩展的详情页容器，实际字体由前面的通用字体提供。 */
-:has(> iframe.wb-ext-frame--detail[data-extension="typora-latex.theme"]) {
+   仅匹配 LaTeX Toolkit 的详情页容器，实际字体由前面的通用字体提供。 */
+:has(> iframe.wb-ext-frame--detail[data-extension="keldos-li.latex-toolkit"]) {
   font-family: system-ui, sans-serif, var(--theme-outline-mode, latex-outline-h2);
 }
 

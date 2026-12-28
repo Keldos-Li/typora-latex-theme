@@ -1,0 +1,33 @@
+{
+  "id": "keldos-li.latex-toolkit",
+  "name": "LaTeX Toolkit",
+  "version": "0.1.0",
+  "description": "编号大纲只读访问当前文档，提取标题、计算章节编号并支持点击跳转。 The numbered outline reads headings from the current document for numbering and navigation.",
+  "author": "Keldos-Li",
+  "tags": [
+    "Writing",
+    "Detail View"
+  ],
+  "keywords": [
+    "latex",
+    "outline",
+    "headings",
+    "numbering",
+    "大纲",
+    "编号"
+  ],
+  "permissions": {
+    "document": "read"
+  },
+  "contributes": {
+    "detailViews": [
+      {
+        "id": "outline",
+        "title": "编号大纲 / Numbered Outline",
+        "icon": "hash",
+        "sfSymbol": "list.number",
+        "entry": "outline/outline.html"
+      }
+    ]
+  }
+}
