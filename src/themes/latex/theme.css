@@ -418,8 +418,7 @@
 
 @media print {
   :root {
-    --theme-text: var(--theme-print-text);
-    --theme-math-color: var(--theme-print-math);
+    --theme-text: var(--theme-paper-text);
   }
 
   :is(.typora-export-content, .wb-print-surface) a:not(.md-toc-inner) {
@@ -432,7 +431,7 @@
   .md-inline-math-rendered, .md-math-block-preview, .math-inline, .math-display
 ):has(> mjx-container[jax="SVG"]) {
   --latex-math-scale: 1.03;
-  color: var(--theme-math-color, inherit);
+  color: var(--color-text, inherit);
   translate: 0 calc(.075em * var(--latex-math-scale) - .0017em);
 
   /* 按 MathJax 的 0.442em 换算，带编号公式的最小宽度也采用同一比例。 */
