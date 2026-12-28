@@ -16,21 +16,25 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Build and check Typora 2 extension
+      - name: Build and check both Typora 2 packages
         run: |
-          python3 scripts/package-extension.py
-          node --check src/outline/outline.js
-          unzip -t dist/typora-latex.typora-extension
+          python3 scripts/build.py
+          node --check toolkit/src/outline/outline.js
+          unzip -t dist/latex.typora-theme
+          unzip -t dist/latex-toolkit.typora-extension
       - uses: softprops/action-gh-release@v3
         with:
-          files: dist/typora-latex.typora-extension
+          files: |
+            dist/latex.typora-theme
+            dist/latex-toolkit.typora-extension
           fail_on_unmatched_files: true
           body: |
             ## Typora 2 Beta
 
-            下载 [typora-latex.typora-extension](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/typora-latex.typora-extension)，在「设置 → 扩展」从本地文件安装并启用，再到「设置 → 视图」选择 LaTeX。
+            - [LaTeX Theme](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/latex.typora-theme) 提供论文排版。安装后在「设置 → 视图」选择 LaTeX。
+            - [LaTeX Toolkit](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/latex-toolkit.typora-extension) 提供可选的只读编号大纲。安装后在「视图」打开编号大纲。
 
-            扩展内含论文主题和只读编号大纲。
+            若安装过包含大纲的旧版测试包，请先停用旧包，避免重复显示。
 
             [模板与示例](https://github.com/${{ github.repository }}/tree/${{ github.ref_name }}/resources)
 

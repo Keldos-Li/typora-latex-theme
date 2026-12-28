@@ -121,7 +121,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--output", type=Path,
-                        default=Path(__file__).resolve().parents[1] / "src/themes/latex/fonts",
+                        default=Path(__file__).resolve().parents[1] / "theme/src/fonts",
                         help="write to a separate directory for comparison")
     args = parser.parse_args()
     if sha256(args.archive.read_bytes()).hexdigest() != UPSTREAM_SHA256:

@@ -1,0 +1,12 @@
+{
+  "id": "keldos-li.latex",
+  "name": "LaTeX Theme",
+  "version": "0.1.0",
+  "description": "为中文论文和实验报告设计的 LaTeX 风格主题，支持中西文混排、章节编号、三线表与 A4 打印。",
+  "author": "Keldos-Li",
+  "tags": ["Theme"],
+  "keywords": ["latex", "paper", "academic", "chinese", "serif", "math", "论文"],
+  "contributes": {
+    "themes": ["themes/latex"]
+  }
+}

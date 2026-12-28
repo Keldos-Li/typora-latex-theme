@@ -62,7 +62,7 @@ function numberedHeadings(blocks, start) {
 }
 
 let previousHeadings;
-let start = firstLevel(view.theme);
+let start;
 let headingBlocks = [];
 
 view.onTheme(theme => {
@@ -73,6 +73,8 @@ view.onTheme(theme => {
 });
 
 view.onDocument(({ blocks, switched }) => {
+  // 首次连接时，SDK 会先接收主题再发送文档，初始值未必触发 onTheme。
+  start = firstLevel(view.theme);
   headingBlocks = blocks.filter(block => block.type === "heading" && (block.depth ?? 0) === 0);
   render(switched);
 });
