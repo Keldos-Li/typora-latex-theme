@@ -7,6 +7,28 @@ const view = window.typora.view;
 const list = document.getElementById("headings");
 const empty = document.getElementById("empty");
 
+// Typora 的独立视图没有 Worker 的 l10n 接口，使用 WebView 的首选语言。
+const messages = {
+  "zh-CN": { title: "编号大纲", empty: "文档中还没有标题。", untitled: "无标题" },
+  en: { title: "Numbered Outline", empty: "No headings in this document.", untitled: "Untitled" },
+};
+let strings;
+
+function updateLanguage() {
+  const lang = /^zh(?:-|$)/i.test(navigator.language) ? "zh-CN" : "en";
+  strings = messages[lang];
+  document.documentElement.lang = lang;
+  document.title = strings.title;
+  document.querySelector("nav").setAttribute("aria-label", strings.title);
+  empty.textContent = strings.empty;
+}
+
+updateLanguage();
+window.addEventListener("languagechange", () => {
+  updateLanguage();
+  render(false);
+});
+
 function headingTitle(source) {
   const text = source.trim();
   if (/^#{1,6}(?:\s|$)/.test(text)) {
@@ -34,7 +56,7 @@ function numberedHeadings(blocks, start) {
       counters[level - 1]++;
       number = counters.slice(start - 1, level).join(".");
     }
-    headings.push({ id: block.id, level, number, title: headingTitle(block.text) || "无标题" });
+    headings.push({ id: block.id, level, number, title: headingTitle(block.text) || strings.untitled });
   }
   return headings;
 }
